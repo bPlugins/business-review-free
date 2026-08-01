@@ -23,6 +23,279 @@ $primaryColor: #4527a4;
 	margin-top: 10px;
 }
 
+// ============================================================
+// Modern redesign for the Business Review sidebar panels
+// (Facebook / Google / Yelp settings). Cohesive rounded inputs,
+// soft lavender accents and a primary-colour focus ring.
+// ============================================================
+.grbbPanelBody {
+
+	// --- Field labels ---
+	.components-base-control__label,
+	.bPlLabel {
+		font-size: 12px !important;
+		font-weight: 600 !important;
+		text-transform: none !important;
+		letter-spacing: 0.2px;
+		color: #3a3550 !important;
+	}
+
+	// --- Text inputs (API keys, IDs, URLs) ---
+	.components-input-control__container {
+		background: #faf9ff;
+		border: 1.5px solid #e2ddf5;
+		border-radius: 10px;
+		box-shadow: 0 1px 2px rgba(69, 39, 164, 0.05);
+		overflow: hidden;
+		transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+
+		&:hover {
+			border-color: #c8bbf5;
+		}
+
+		&:focus-within {
+			background: #fff;
+			border-color: $primaryColor;
+			box-shadow: 0 0 0 3px rgba(69, 39, 164, 0.15);
+		}
+	}
+
+	// Remove WordPress's default input outline/border (we style the container).
+	.components-input-control__backdrop {
+		display: none !important;
+	}
+
+	.components-input-control__input {
+		min-height: 42px !important;
+		padding: 0 12px !important;
+		font-size: 13px !important;
+		color: #1e1b2e !important;
+		background: transparent !important;
+
+		&::placeholder {
+			color: #9a95b0;
+		}
+	}
+
+	// --- Help / description text ---
+	.components-base-control__help {
+		margin-top: 8px;
+		font-size: 11.5px;
+		line-height: 1.5;
+		color: #8a86a0;
+	}
+
+	// --- Toggle (Translate reviews) ---
+	.components-form-toggle.is-checked .components-form-toggle__track {
+		background-color: $primaryColor !important;
+		border-color: $primaryColor !important;
+	}
+
+	.components-toggle-control__label {
+		font-size: 13px;
+		font-weight: 500;
+		color: #3a3550;
+	}
+
+	// --- "Get Help" pill link ---
+	.grbbTarget {
+		border-color: $primaryColor !important;
+		box-shadow: 1px 1px 0 1px $primaryColor !important;
+		border-radius: 6px !important;
+		font-size: 12px !important;
+		font-weight: 600;
+		transition: background 0.15s ease, color 0.15s ease;
+
+		&:hover {
+			background: $primaryColor !important;
+			color: #fff !important;
+		}
+	}
+}
+
+// --- Buttons (Save / Facebook auth / Logout) — modern rounded fills ---
+.ttpAuthorization {
+
+	.ttpAuthBtn,
+	.fbAuthBtn,
+	.fbLogout {
+		width: 100%;
+		justify-content: center;
+		height: auto !important;
+		padding: 11px 20px !important;
+		font-size: 13px;
+		font-weight: 600 !important;
+		border: none !important;
+		border-radius: 10px !important;
+		transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+
+		&:hover {
+			transform: translateY(-1px);
+		}
+
+		&:active {
+			transform: translateY(0);
+		}
+	}
+
+	// Primary action — Save Information
+	button.ttpAuthBtn {
+		color: #fff !important;
+		background: linear-gradient(135deg, #5b34c9 0%, $primaryColor 100%) !important;
+		box-shadow: 0 6px 18px -6px rgba(69, 39, 164, 0.6) !important;
+
+		&:hover {
+			color: #fff !important;
+			background: linear-gradient(135deg, #6a41d6 0%, #4e2eb5 100%) !important;
+			box-shadow: 0 10px 24px -8px rgba(69, 39, 164, 0.7) !important;
+		}
+	}
+
+	// Facebook login
+	.fbAuthBtn {
+		background: #3b5998 !important;
+		color: #fff !important;
+		box-shadow: 0 6px 18px -6px rgba(59, 89, 152, 0.6) !important;
+
+		&:hover {
+			background: #2d4373 !important;
+		}
+	}
+
+	// Remove authorization
+	.fbLogout {
+		background: #e53935 !important;
+		color: #fff !important;
+		box-shadow: 0 6px 18px -6px rgba(229, 57, 53, 0.55) !important;
+
+		&:hover {
+			background: #d32f2f !important;
+		}
+	}
+}
+
+// Smart, modern styling for the Review Language ComboboxControl. It also fixes
+// the panel-wide `align-items: baseline` rule above that breaks its layout.
+.grbbPanelBody .grbbLangCombobox {
+	margin-top: 12px;
+
+	.components-flex {
+		align-items: center !important;
+	}
+
+	// --- Input box (do NOT use flex here: it also wraps the dropdown list) ---
+	.components-combobox-control__suggestions-container {
+		position: relative;
+		min-height: 42px;
+		padding: 3px 10px !important;
+		background: #faf9ff;
+		border: 1.5px solid #e2ddf5 !important;
+		border-radius: 10px !important;
+		box-shadow: 0 1px 2px rgba(69, 39, 164, 0.05) !important;
+		transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+
+		&:hover {
+			border-color: #c8bbf5 !important;
+		}
+
+		&:focus-within {
+			background: #fff;
+			border-color: #4527a4 !important;
+			box-shadow: 0 0 0 3px rgba(69, 39, 164, 0.15) !important;
+		}
+	}
+
+	// The token field wrapper must not draw its own border/underline.
+	.components-form-token-field,
+	.components-form-token-field__input-container {
+		border: none !important;
+		box-shadow: none !important;
+		padding: 0 !important;
+		background: transparent !important;
+	}
+
+	.components-combobox-control__input,
+	.components-form-token-field__input {
+		width: 100%;
+		margin: 0 !important;
+		height: auto !important;
+		min-height: 34px;
+		padding: 0 26px 0 0 !important;
+		font-size: 13px;
+		line-height: 1.4;
+		color: #1e1b2e;
+		background: transparent !important;
+		border: none !important;
+		box-shadow: none !important;
+		outline: none !important;
+
+		&:focus {
+			border: none !important;
+			box-shadow: none !important;
+			outline: none !important;
+		}
+
+		&::placeholder {
+			color: #9a95b0;
+		}
+	}
+
+	// --- Clear (✕) button, overlaid on the right ---
+	.components-combobox-control__reset {
+		position: absolute;
+		top: 50%;
+		right: 8px;
+		transform: translateY(-50%);
+		width: 24px !important;
+		height: 24px !important;
+		min-width: 24px !important;
+		padding: 0 !important;
+		border-radius: 50% !important;
+		color: #6b6880 !important;
+		transition: background 0.15s ease, color 0.15s ease;
+
+		&:hover {
+			background: #ece7fb !important;
+			color: #4527a4 !important;
+		}
+	}
+
+	// --- Suggestions dropdown: float below, never squeeze the input row ---
+	.components-combobox-control__suggestions {
+		position: absolute;
+		z-index: 1000;
+		left: 0;
+		right: 0;
+		top: calc(100% + 6px);
+		max-height: 240px;
+		overflow-y: auto;
+		padding: 4px !important;
+		background: #fff !important;
+		border: 1px solid #e6e0fb !important;
+		border-radius: 10px !important;
+		box-shadow: 0 14px 32px -14px rgba(69, 39, 164, 0.4) !important;
+		list-style: none;
+	}
+
+	.components-combobox-control__suggestion,
+	.components-form-token-field__suggestion {
+		display: block;
+		padding: 8px 10px !important;
+		margin: 1px 0;
+		border-radius: 7px;
+		font-size: 13px;
+		color: #3a3550 !important;
+		cursor: pointer;
+		transition: background 0.12s ease, color 0.12s ease;
+
+		&.is-selected,
+		&:hover {
+			background: #f4f1fe !important;
+			color: #4527a4 !important;
+		}
+	}
+}
+
 .grbb-toast {
 	display: flex;
 	align-items: center;

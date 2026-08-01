@@ -3,6 +3,7 @@ import { withSelect } from '@wordpress/data';
 import useWPOptionMutation from './utils/useWPOptionMutation';
 import useWPOptionQuery from './utils/useWPOptionQuery';
 import icons from './utils/icons';
+import googleReviewLanguages from './utils/languages';
 import { generateString } from './utils/functions';
 import fb_prompt from './utils/fb_prompt';
 import { Label } from '../../bpl-tools/Components';
@@ -11,7 +12,7 @@ import { Label } from '../../bpl-tools/Components';
 import { registerPlugin } from '@wordpress/plugins';
 import { PluginSidebar, PluginSidebarMoreMenuItem } from '@wordpress/edit-post';
 import { Fragment, useState, useEffect } from '@wordpress/element';
-import { PanelBody, __experimentalInputControl as InputControl, Button, PanelRow } from '@wordpress/components';
+import { PanelBody, __experimentalInputControl as InputControl, Button, PanelRow, ComboboxControl, ToggleControl } from '@wordpress/components';
 import { withDispatch } from '@wordpress/data';
 
 import { compose } from '@wordpress/compose';
@@ -23,7 +24,7 @@ const Component = (props) => {
 
     const { data, isLoading: loading, saveData } = useWPOptionMutation('grbb_apis', { dataType: 'object' });
     const { data: apisData = {}, isLoading } = useWPOptionQuery('grbb_apis');
-    const { googlePlaceKey, googlePlaceID, yelpKey, yelpBusinessURL, fbAccessToken, fbPageAccessToken } = stateApiData || {};
+    const { googlePlaceKey, googlePlaceID, googleReviewLanguage, googleTranslate, yelpKey, yelpBusinessURL, fbAccessToken, fbPageAccessToken } = stateApiData || {};
 
     // set data to store after get data from database first-time
     useEffect(() => {
@@ -87,7 +88,7 @@ const Component = (props) => {
         <Fragment>
             <PluginSidebarMoreMenuItem target="business-review">{__("Business Review", "business-review")}</PluginSidebarMoreMenuItem>
             <PluginSidebar name="business-review" title={__("Business Review", "business-review")}>
-                <PanelBody className='bPlPanelBody' title={__('Facebook', 'business-review')} initialOpen={true}>
+                <PanelBody className='bPlPanelBody grbbPanelBody' title={__('Facebook', 'business-review')} initialOpen={true}>
 
                     {fbPageAccessToken || fbAccessToken ? <div className='ttpAuthorization'><Button className='fbLogout' disabled={loading} onClick={handleRemoveAuthorization}>{__('Remove Authorization', 'business-review')}</Button></div> : <>
 
@@ -119,6 +120,22 @@ const Component = (props) => {
                     </PanelRow>
                     <InputControl value={googlePlaceKey} onChange={val => setData({ googlePlaceKey: val })} />
                     <InputControl label={__('Google Place ID', 'business-review')} value={googlePlaceID} onChange={(val) => setData({ googlePlaceID: val })} />
+                    <ComboboxControl
+                        className='grbbLangCombobox'
+                        label={__('Review Language', 'business-review')}
+                        help={googleTranslate
+                            ? __('Reviews will be translated into this language by Google.', 'business-review')
+                            : __('Google returns reviews written in this language, untranslated. Leave as Default to let Google decide, which usually shows the English reviews.', 'business-review')}
+                        value={googleReviewLanguage || ''}
+                        options={googleReviewLanguages}
+                        onChange={val => setData({ googleReviewLanguage: val || '' })}
+                    />
+                    <ToggleControl
+                        label={__('Translate reviews to the selected language', 'business-review')}
+                        help={__('When on, Google translates every review into the language chosen above. When off, reviews are shown in their original language.', 'business-review')}
+                        checked={!!googleTranslate}
+                        onChange={val => setData({ googleTranslate: val })}
+                    />
                 </PanelBody>
 
                 <PanelBody className='bPlPanelBody grbbPanelBody' title={__('Yelp', 'business-review')} initialOpen={true}>
