@@ -102,7 +102,7 @@ const Settings = ({ attributes, setAttributes }) => {
                         {/* row Gap  */}
                         <UnitControl className='mt20' label={__('Row Gap:', 'business-review')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />
 
-                        <Notice status='premium' isIcon={true}>{__('Layout Grid 4, Masonry and Toast options is available in the Premium version.', 'business-review')}</Notice>
+                        <Notice status='premium' isIcon={true}>{__('Layout Grid 4, Masonry, Carousel and Toast options is available in the Premium version.', 'business-review')}</Notice>
                     </PanelBody>
                 </>}
 
