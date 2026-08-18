@@ -14,7 +14,7 @@ import Style from '../Common/Style';
 import Reviews from '../../Reviews';
 import useFetch from '../../hooks/useFetch';
 import Settings from './Settings/Settings';
-import ClipBoard from './ClipBoard';
+import CopyShortcode from './CopyShortcode';
 
 
 const Edit = props => {
@@ -32,7 +32,7 @@ const Edit = props => {
 	const id = `grbbBusinessReview-${clientId}`
 
 	return <div {...useBlockProps()}>
-		{CPTType === "grbb" && <ClipBoard shortcode={shortcode} />}
+		{CPTType === "grbb" && <CopyShortcode shortcode={shortcode} />}
 		<Settings loading={loading} reFetchData={reFetchData} attributes={attributes} setAttributes={setAttributes} clientId={clientId} activeIndex={activeIndex} setActiveIndex={setActiveIndex} />
 
 		<div id={id}>

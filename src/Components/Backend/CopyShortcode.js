@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const ClipBoard = ({ shortcode }) => {
+const CopyShortcode = ({ shortcode }) => {
     const [hasCopied, setHasCopied] = useState(false);
 
     const handleCopy = async () => {
@@ -43,4 +43,4 @@ const ClipBoard = ({ shortcode }) => {
     );
 };
 
-export default ClipBoard;
+export default CopyShortcode;
