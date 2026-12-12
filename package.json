@@ -13,7 +13,7 @@
 		"start": "wp-scripts start --webpack-copy-php",
 		"build": "wp-scripts build --webpack-copy-php",
 		"clean:cache": "rm -rf node_modules/.cache/babel-loader languages/business-review-js.pot",
-		"i18n-pot": "node ../bpl-tools/i18n/normalize-js-pot.js business-review build/index.js build/view.js build/admin-dashboard.js && wp i18n make-pot . languages/business-review.pot --exclude=\"src,business-review,node_modules\" --merge=languages/business-review-js.pot",
+		"i18n-pot": "node ../bpl-tools/i18n/normalize-js-pot.js business-review build/index.js build/view.js build/admin-dashboard.js && wp i18n make-pot . languages/business-review.pot --exclude=\"src,business-review,node_modules\" --merge=languages/business-review-js.pot && node tools/prune-pot.js languages/business-review.pot build/index.js build/view.js build/admin-dashboard.js",
 		"i18n-json": "wp i18n make-json languages/ --no-purge",
 		"i18n-mo": "wp i18n make-mo languages/",
 		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
@@ -28,6 +28,7 @@
 		"@wordpress/babel-plugin-makepot": "^7.3.0",
 		"@wordpress/scripts": "^27.9.0",
 		"eslint-webpack-plugin": "^4.2.0",
+		"postcss": "^8.5.6",
 		"string-replace-loader": "^3.3.0"
 	}
 }

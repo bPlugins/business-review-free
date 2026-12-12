@@ -4,7 +4,7 @@ import useWPOptionMutation from './utils/useWPOptionMutation';
 import useWPOptionQuery from './utils/useWPOptionQuery';
 import icons from './utils/icons';
 import googleReviewLanguages from './utils/languages';
-import { ajaxUrl, generateString } from './utils/functions';
+import { ajaxUrl, generateString, getScriptData } from './utils/functions';
 import fb_prompt from './utils/fb_prompt';
 import { Label } from '../../bpl-tools/Components';
 
@@ -90,14 +90,14 @@ const Component = (props) => {
             <PluginSidebar name="business-review" title={__("Business Review", "business-review")}>
                 <PanelBody className='bPlPanelBody grbbPanelBody' title={__('Facebook', 'business-review')} initialOpen={true}>
 
-                    {fbPageAccessToken || fbAccessToken ? <div className='ttpAuthorization'><Button className='fbLogout' disabled={loading} onClick={handleRemoveAuthorization}>{__('Remove Authorization', 'business-review')}</Button></div> : <>
+                    {fbPageAccessToken || fbAccessToken ? <div className='grbbAuthorization'><Button className='grbbFbLogout' disabled={loading} onClick={handleRemoveAuthorization}>{__('Remove Authorization', 'business-review')}</Button></div> : <>
 
                         <PanelRow className='grbbGetHelpButton'>
                             <Label className='mt0 mb0'>{__('Connect your Facebook Page by clicking the button below.', 'business-review')}</Label>
                             <a className='grbbTarget' href='https://bplugins.com/docs/business-reviews/guides/authorization-facebook/' rel='noreferrer' target="_blank">{__('Get Help', 'business-review')}</a>
                         </PanelRow>
 
-                        <div className='ttpAuthorization mt15'><Button className='fbAuthBtn' onClick={async () => {
+                        <div className='grbbAuthorization mt15'><Button className='grbbFbAuthBtn' onClick={async () => {
                             const state = generateString(15);
                             // Facebook's login opens in a pop-up on bPlugins' connector (see the readme's External Services).
                             const url = `https://api.bplugins.com/facebook-auth/?state=${encodeURIComponent(state)}`
@@ -151,13 +151,14 @@ const Component = (props) => {
                     <InputControl label={__('Yelp Business URL', 'business-review')} value={yelpBusinessURL} onChange={val => setData({ yelpBusinessURL: val })} />
                 </PanelBody>
 
-                <div className='ttpAuthorization'><Button className='ttpAuthBtn mt10' disabled={loading} onClick={handleSaveData}>{__('Save Information', 'business-review')}</Button></div>
+                <div className='grbbAuthorization'><Button className='grbbAuthBtn mt10' disabled={loading} onClick={handleSaveData}>{__('Save Information', 'business-review')}</Button></div>
             </PluginSidebar>
         </Fragment >
     );
 };
 
-registerPlugin("business-review", {
+// Only administrators can save the API keys, so only they get the sidebar and the Facebook login.
+getScriptData().canConnect && registerPlugin("business-review", {
     icon: icons.businessReview,
 
     render: compose(

@@ -27,9 +27,9 @@ Business Reviews needs your own Google Places API key, Yelp API key or Facebook 
 
 - **Google, Facebook and Yelp**: show reviews from Google, from your Facebook Page and from Yelp, in one place.
 - **Choose what to show**: turn each platform on or off and choose its order.
-- **Layouts**: Default, Grid 1, Grid 2 and Grid 3, with columns, column gap and row gap for desktop, tablet and mobile.
+- **Layouts**: Default, Grid 1, Grid 2 and Grid 3, with columns for desktop, tablet and mobile, and a column gap and row gap.
 - **Design**:
- - Wrapper background, padding and border radius.
+ - Wrapper background and padding.
  - Card background, padding, border, radius, shadow and hover shadow.
  - Reviewer picture padding, border, radius, background and shadow.
 - **Colors**: reviewer name (and its hover color), time, review text, "Posted on" line and rating icons.
@@ -132,7 +132,7 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 * Fix: Resolved Plugin Check (PCP) escaping, parse_url(), suppress_filters, and global-variable-prefix issues.
 
 = 1.0.20 - 17 August, 2026 =
-* Update: Updated Pro feature details and compatibility check.
+* Update: Compatibility check.
 * Update: Bumped version to 1.0.20.
 
 = 1.0.19 - 1 August, 2026 =
@@ -145,7 +145,7 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 * New: We have added three new layouts: Grid1, Grid2, and Grid3.
 * Fix: The Yelp API issue has been resolved; the reason it was failing was that it could not fetch the reviews.
 * Update: Redesigned the shortcode and authorization areas.
-* Update: A modern dashboard has been added to both the Pro and Free versions of the Business Reviews plugin.
+* Update: A new dashboard has been added.
 
 = 1.0.17 - 12 April, 2026 =
 * Shortcode feature added.
@@ -182,7 +182,7 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 * WordPress version update
 
 = 1.0.6 - 27 sept,24 = 
-* We removed the extra code and added new features in the Pro version.
+* We removed unused code.
 
 = 1.0.5 =
 * Some issues have been resolved.
@@ -192,10 +192,10 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 
 = 1.0.3 =
 * The plugin problem is fixed.
-* Toastify is working nicely now.
+* Toastify is working nicely now (Pro).
 
 = 1.0.2 =
-* Typography device added
+* Typography device added (Pro)
 
 = 1.0.1 =
 * Configure API key

@@ -1,10 +1,6 @@
 $primaryColor: #4527a4;
 
 // Custom
-.bdbNowEditing {
-	outline: 2px solid $primaryColor;
-}
-
 .grbbPanelBody {
 	.components-flex-item .components-text {
 		margin-top: 10px;
@@ -114,11 +110,11 @@ $primaryColor: #4527a4;
 }
 
 // --- Buttons (Save / Facebook auth / Logout) — modern rounded fills ---
-.ttpAuthorization {
+.grbbAuthorization {
 
-	.ttpAuthBtn,
-	.fbAuthBtn,
-	.fbLogout {
+	.grbbAuthBtn,
+	.grbbFbAuthBtn,
+	.grbbFbLogout {
 		width: 100%;
 		justify-content: center;
 		height: auto !important;
@@ -139,7 +135,7 @@ $primaryColor: #4527a4;
 	}
 
 	// Primary action — Save Information
-	button.ttpAuthBtn {
+	button.grbbAuthBtn {
 		color: #fff !important;
 		background: linear-gradient(135deg, #5b34c9 0%, $primaryColor 100%) !important;
 		box-shadow: 0 6px 18px -6px rgba(69, 39, 164, 0.6) !important;
@@ -152,7 +148,7 @@ $primaryColor: #4527a4;
 	}
 
 	// Facebook login
-	.fbAuthBtn {
+	.grbbFbAuthBtn {
 		background: #3b5998 !important;
 		color: #fff !important;
 		box-shadow: 0 6px 18px -6px rgba(59, 89, 152, 0.6) !important;
@@ -163,7 +159,7 @@ $primaryColor: #4527a4;
 	}
 
 	// Remove authorization
-	.fbLogout {
+	.grbbFbLogout {
 		background: #e53935 !important;
 		color: #fff !important;
 		box-shadow: 0 6px 18px -6px rgba(229, 57, 53, 0.55) !important;
@@ -296,7 +292,7 @@ $primaryColor: #4527a4;
 	}
 }
 
-.ttpAuthorization {
+.grbbAuthorization {
 	position: relative;
 	display: flex;
 	align-items: center;
@@ -304,7 +300,7 @@ $primaryColor: #4527a4;
 	column-gap: 10px;
 	margin-bottom: 10px;
 
-	button.ttpAuthBtn {
+	button.grbbAuthBtn {
 		border: 1px solid $primaryColor;
 		box-shadow: 1px 1px 0px 1px $primaryColor;
 		background-color: #fff;
@@ -316,7 +312,7 @@ $primaryColor: #4527a4;
 		}
 	}
 
-	.fbAuthBtn {
+	.grbbFbAuthBtn {
 		background-color: #3b5998;
 		color: #fff;
 
@@ -326,7 +322,7 @@ $primaryColor: #4527a4;
 		}
 	}
 
-	.fbLogout {
+	.grbbFbLogout {
 		background: red !important;
 		color: #fff !important;
 
@@ -337,7 +333,7 @@ $primaryColor: #4527a4;
 
 }
 
-.fbHelpText {
+.grbbFbHelpText {
 	text-align: center;
 }
 
@@ -445,12 +441,12 @@ $primaryColor: #4527a4;
 }
 
 
-.clipBtnWrapper {
+.grbbClipBtnWrapper {
 	max-width: 620px;
 	margin: 0 auto 30px;
 	text-align: center;
 
-	.clipBoard__label {
+	.grbbClipBoard__label {
 		margin: 0 0 12px;
 		font-size: 15px;
 		font-weight: 500;
@@ -458,7 +454,7 @@ $primaryColor: #4527a4;
 		color: #6b6880;
 	}
 
-	.clipBoard__btn {
+	.grbbClipBoard__btn {
 		display: flex;
 		align-items: stretch;
 		justify-content: space-between;
@@ -476,7 +472,7 @@ $primaryColor: #4527a4;
 			box-shadow: 0 8px 22px -10px rgba(69, 39, 164, 0.4);
 		}
 
-		.clipBoard__code {
+		.grbbClipBoard__code {
 			flex: 1;
 			display: flex;
 			align-items: center;
@@ -490,7 +486,7 @@ $primaryColor: #4527a4;
 			background: transparent;
 		}
 
-		.clipBoard__action {
+		.grbbClipBoard__action {
 			display: inline-flex;
 			align-items: center;
 			gap: 7px;
@@ -510,11 +506,11 @@ $primaryColor: #4527a4;
 			border-color: #b6e6c5;
 			background: #f2fcf5;
 
-			.clipBoard__code {
+			.grbbClipBoard__code {
 				color: #1f8f4e;
 			}
 
-			.clipBoard__action {
+			.grbbClipBoard__action {
 				background: linear-gradient(135deg, #27ae60 0%, #1f8f4e 100%);
 			}
 		}

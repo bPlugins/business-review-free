@@ -140,13 +140,17 @@ if ( ! class_exists( __NAMESPACE__ . '\Plugin' ) ) {
 			}
 			$done = true;
 
-			$data = 'window.businessReviewData = ' . wp_json_encode( self::scriptData() ) . ';';
-
 			foreach ( [ 'editorScript', 'viewScript' ] as $field ) {
 				$handle = generate_block_asset_handle( 'grbb/business-review', $field );
-				if ( wp_script_is( $handle, 'registered' ) ) {
-					wp_add_inline_script( $handle, $data, 'before' );
+				if ( ! wp_script_is( $handle, 'registered' ) ) {
+					continue;
 				}
+				$data = self::scriptData();
+				if ( 'editorScript' === $field ) {
+					// The API keys and the Facebook login are for administrators only (they save site settings).
+					$data['canConnect'] = current_user_can( 'manage_options' );
+				}
+				wp_add_inline_script( $handle, 'window.businessReviewData = ' . wp_json_encode( $data ) . ';', 'before' );
 			}
 		}
 
