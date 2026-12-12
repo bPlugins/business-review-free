@@ -1,26 +1,25 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
+import { __ } from '@wordpress/i18n';
 
-import Header from '../../../../bpl-tools/Admin/Header';
+// The free variant: no plan flag in this bundle.
+import Header from '../../../../bpl-tools/Admin/Header/Free';
 
-const navigation = [
-    { name: 'Welcome', href: '/welcome' },
-    { name: 'Demos', href: '/demos' },
-    { name: 'Pricing', href: '/pricing' },
-    { name: 'Feature Comparison', href: '/feature-comparison' }
+const navigation = () => [
+    { name: __('Welcome', 'business-review'), href: '/welcome' },
+    { name: __('Demos', 'business-review'), href: '/demos' },
+    { name: __('Pricing', 'business-review'), href: '/pricing' },
+    { name: __('Feature Comparison', 'business-review'), href: '/feature-comparison' },
+    { name: __('Settings', 'business-review'), href: '/settings' }
 ];
 
 const Layout = (props) => {
-    const { isPremium, hasPro } = props;
-
     const location = useLocation();
 
     return <div className='bPlDashboard'>
         <Header {...props}>
             <nav className='bPlDashboardNav'>
-                {navigation
-                    ?.filter(item => item.href !== '/activation' || hasPro) // Hide activation link for non-pro users
-                    ?.filter(item => !isPremium || !['/purchase', '/pricing', '/feature-comparison'].includes(item.href)) // Hide link for premium users
-                    ?.map((item, index) => <Link
+                {navigation()
+                    .map((item, index) => <Link
                         key={index}
                         to={item.href}
                         className={`navLink ${location.pathname === item.href ? 'active' : ''}`}

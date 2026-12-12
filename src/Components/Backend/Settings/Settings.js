@@ -2,16 +2,15 @@
 import { __ } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import { InspectorControls } from '@wordpress/block-editor';
-import { PanelBody, PanelRow, TabPanel, ToggleControl, SelectControl, RangeControl, __experimentalUnitControl as UnitControl, __experimentalBorderControl as BorderControl, __experimentalBoxControl as BoxControl } from '@wordpress/components';
+import { PanelBody, PanelRow, TabPanel, ToggleControl, SelectControl, RangeControl, Notice as ProNotice, __experimentalUnitControl as UnitControl, __experimentalBorderControl as BorderControl, __experimentalBoxControl as BoxControl } from '@wordpress/components';
 import { withSelect } from '@wordpress/data';
-import { PremiumBadge, PremiumPanel } from '../../../../../bpl-tools/ProControls';
 
 // Settings Components
-import { Label, ColorControl, Background, HelpPanel, Notice } from '../../../../../bpl-tools/Components';
+import { Label, ColorControl, Background, HelpPanel } from '../../../../../bpl-tools/Components';
 import { BDevice, ShadowControl } from '../../../../../bpl-tools/Components/Deprecated';
 import { tabController } from '../../../../../bpl-tools/utils/functions';
 
-import { adminUrl, checkLayout } from '../../../utils/functions';
+import { checkLayout, getLayout } from '../../../utils/functions';
 import options from '../../../utils/options';
 
 const { generalStyleTabs, pxUnit, perUnit, emUnit } = options;
@@ -19,7 +18,7 @@ const { generalStyleTabs, pxUnit, perUnit, emUnit } = options;
 const Settings = ({ attributes, setAttributes }) => {
     const [device, setDevice] = useState('desktop');
 
-    const { isReviewType, reviewPosition, layout, wrapperBgColor, isProfileImg, isName, isTime, isIcon, isRatting, isDescription, cardBackground, cardPadding, cardBorder, cardRadius, cardShadow, cardHoverShadow, secondaryBg, quoteIconColor, imgBgColor, imgPadding, imgBorder, imgRadius, imgShadow, nameColor, nameHoverColor, timeColor, reviewTextColor, ratingIconColors, wrapperPadding, columnGap, rowGap, columns, postedTextColor, postedAuthorColor, showBtnColor, showBtnHoverColor } = attributes;
+    const { isReviewType, reviewPosition, layout, wrapperBgColor, isProfileImg, isName, isTime, isIcon, isRatting, isDescription, cardBackground, cardPadding, cardBorder, cardRadius, cardShadow, cardHoverShadow, secondaryBg, quoteIconColor, imgBgColor, imgPadding, imgBorder, imgRadius, imgShadow, nameColor, nameHoverColor, timeColor, reviewTextColor, ratingIconColors, wrapperPadding, columnGap, rowGap, columns, postedTextColor, postedAuthorColor } = attributes;
 
     return <>
         <InspectorControls>
@@ -51,16 +50,6 @@ const Settings = ({ attributes, setAttributes }) => {
                     </PanelBody>
 
 
-                    <PanelBody className='bPlPanelBody' title={<> {__('Clear Cache', 'business-review')}<PremiumBadge />
-                    </>} initialOpen={false}>
-                        <PremiumPanel title={__('Clear Cache', 'business-review')} description={__('The Business Reviews plugin caches data from Google, Facebook, and Yelp to improve loading speed. Once enabled, you can clear the cache anytime to fetch the latest reviews.', 'business-review')} pricingUrl={adminUrl()} demoUrl='https://bplugins.com/products/business-reviews/#demos' />
-                    </PanelBody>
-
-                    <PanelBody className='bPlPanelBody' title={<> {__('Toast', 'business-review')}<PremiumBadge />
-                    </>} initialOpen={false}>
-                        <PremiumPanel title={__('Toast', 'business-review')} description={__('Add a notification toast to your website that displays new reviews as they come in. This helps to show social proof and encourage more people to leave reviews.(Toast Position, Toast Duration, Toast Animation)', 'business-review')} pricingUrl={adminUrl()} demoUrl='https://bplugins.com/products/business-reviews/#demos' />
-                    </PanelBody>
-
                     <PanelBody className='bPlPanelBody' title={__('Elements', 'business-review')} initialOpen={false}>
                         <ToggleControl label={__('Image', 'business-review')} className='mt20' checked={isProfileImg}
                             onChange={(val) => { setAttributes({ isProfileImg: val }); }}
@@ -79,13 +68,11 @@ const Settings = ({ attributes, setAttributes }) => {
                         />
                         <ToggleControl label={__('Review Text', 'business-review')} className='mt20' checked={isDescription} onChange={(val) => { setAttributes({ isDescription: val }); }} />
 
-
-                        <Notice status='premium' isIcon={true}>{__('Review Text Limit option is available in the Premium version.', 'business-review')}</Notice>
                     </PanelBody>
 
                     <PanelBody className='bPlPanelBody' title={__('Layouts', 'business-review')} initialOpen={false}>
 
-                        <SelectControl label={__('Select Layout', 'business-review')} labelPosition="side" value={layout} options={options.layouts} onChange={(val) => {
+                        <SelectControl label={__('Select Layout', 'business-review')} labelPosition="side" value={getLayout(layout)} options={options.layouts} onChange={(val) => {
                             setAttributes({ layout: val, ...checkLayout(val) })
                         }} />
 
@@ -102,7 +89,7 @@ const Settings = ({ attributes, setAttributes }) => {
                         {/* row Gap  */}
                         <UnitControl className='mt20' label={__('Row Gap:', 'business-review')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />
 
-                        <Notice status='premium' isIcon={true}>{__('Layout Grid 4, Masonry, Carousel and Toast options is available in the Premium version.', 'business-review')}</Notice>
+                        <ProNotice status='info' isDismissible={false} className='mt20'>{__('The Grid 4, Masonry and Carousel layouts, review pop-ups (toasts) and a review text limit are available in Business Reviews Pro, a separate plugin.', 'business-review')}</ProNotice>
                     </PanelBody>
                 </>}
 
@@ -141,7 +128,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
                     <PanelBody className='bPlPanelBody' title={__('Image', 'business-review')} initialOpen={false}>
 
-                        <ColorControl className='mb10' label={__('Background Color', 'tiktok')} value={imgBgColor} onChange={val => setAttributes({ imgBgColor: val })} defaultColor={{ color: '#000' }} />
+                        <ColorControl className='mb10' label={__('Background Color', 'business-review')} value={imgBgColor} onChange={val => setAttributes({ imgBgColor: val })} defaultColor={{ color: '#000' }} />
 
                         <BoxControl label={__('Padding', 'business-review')} values={imgPadding} onChange={val => setAttributes({ imgPadding: val })} resetValues={{ top: 0, right: 0, bottom: 0, left: 0 }} units={[pxUnit(3), emUnit(2)]} />
 
@@ -159,20 +146,18 @@ const Settings = ({ attributes, setAttributes }) => {
                         <ColorControl label={__('Hover Color', 'business-review')} value={nameHoverColor}
                             onChange={val => setAttributes({ nameHoverColor: val })} defaultColor='#777' />
 
-                        <Notice status='premium' isIcon={true}>{__('Typography options are available in the Premium version.', 'business-review')}</Notice>
+                        <ProNotice status='info' isDismissible={false}>{__('Typography controls are available in Business Reviews Pro, a separate plugin.', 'business-review')}</ProNotice>
                     </PanelBody>
 
                     <PanelBody className='bPlPanelBody' title={__('Time', 'business-review')} initialOpen={false}>
                         <ColorControl label={__('Color', 'business-review')} value={timeColor}
                             onChange={val => setAttributes({ timeColor: val })} defaultColor='#8c8c8c' />
 
-                        <Notice status='premium' isIcon={true}>{__('Typography options are available in the Premium version.', 'business-review')}</Notice>
                     </PanelBody>
 
                     <PanelBody className='bPlPanelBody' title={__('Review Text', 'business-review')} initialOpen={false}>
                         <ColorControl label={__('Color', 'business-review')} value={reviewTextColor}
                             onChange={val => setAttributes({ reviewTextColor: val })} defaultColor='#8c8c8c' />
-                        <Notice status='premium' isIcon={true}>{__('Typography options are available in the Premium version.', 'business-review')}</Notice>
                     </PanelBody>
 
                     <PanelBody className='bPlPanelBody' title={__('Rating Icon', 'business-review')} initialOpen={false}>
@@ -184,7 +169,7 @@ const Settings = ({ attributes, setAttributes }) => {
                             onChange={val => setAttributes({ ratingIconColors: { ...ratingIconColors, yelp: val } })} />
                     </PanelBody>
 
-                    {(layout === 'grid1' || layout === 'grid2' || layout === 'slider') && <>
+                    {(layout === 'grid1' || layout === 'grid2') && <>
                         <PanelBody className='bPlPanelBody' title={__('Posted On', 'business-review')} initialOpen={false}>
                             <ColorControl label={__('Text Color', 'business-review')} value={postedTextColor}
                                 onChange={val => setAttributes({ postedTextColor: val })} defaultColor='#ffffff80' />
@@ -193,15 +178,8 @@ const Settings = ({ attributes, setAttributes }) => {
                             <ColorControl label={__('Author Color', 'business-review')} value={postedAuthorColor}
                                 onChange={val => setAttributes({ postedAuthorColor: val })} />
 
-                            <Notice status='premium' isIcon={true}>{__('Typography options are available in the Premium version.', 'business-review')}</Notice>
-                        </PanelBody>
+                            </PanelBody>
                     </>}
-                    <PanelBody className='bPlPanelBody' title={__('Show Text', 'business-review')} initialOpen={false}>
-                        <ColorControl label={__('Color', 'business-review')} value={showBtnColor}
-                            onChange={val => setAttributes({ showBtnColor: val })} />
-                        <ColorControl label={__('Hover Color', 'business-review')} value={showBtnHoverColor}
-                            onChange={val => setAttributes({ showBtnHoverColor: val })} />
-                    </PanelBody>
 
                 </>}
             </>}</TabPanel>

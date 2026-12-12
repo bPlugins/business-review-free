@@ -91,28 +91,6 @@ export const checkLayout = (val) => {
         }
     }
 
-    if ('grid4' === val) {
-        return {
-            cardBorder: { "color": "#e1e1e1", "style": "solid", "width": "1px" },
-            cardRadius: "5px",
-            cardPadding: { "top": "35px", "right": "20px", "bottom": "35px", "left": "100px" },
-            imgBorder: { "color": "#552fcd", "style": "solid", "width": "2px" },
-            imgRadius: "1px",
-            reviewTextColor: "#646464"
-        }
-    }
-
-    if ('masonry' === val) {
-        return {
-            cardPadding: { "top": "20px", "right": "20px", "bottom": "20px", "left": "20px" },
-            reviewTextColor: "#646464"
-        }
-    }
-    if ('slider' === val) {
-        return {
-            reviewTextColor: "#646464"
-        }
-    }
 }
 
 export const getNumber = (val) => {
@@ -148,20 +126,27 @@ export const getSingleData = (allReviews, index, ratingIconColors) => {
 
 
 
+// A random value for the Facebook login's "state".
 export const generateString = (length) => {
     const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    let result = '';
-    const charactersLength = characters.length;
-    for (let i = 0; i < length; i++) {
-        result += characters.charAt(Math.floor(Math.random() * charactersLength));
-    }
-
-    return result.trim();
+    const values = new Uint32Array(length);
+    window.crypto.getRandomValues(values);
+    return Array.from(values, v => characters.charAt(v % characters.length)).join('');
 }
 
 
-export const adminUrl = () => {
-    return window.location.origin + '/wp-admin/edit.php?post_type=grbb&page=business-review#/pricing';
+// The layouts this plugin draws. A block saved with another layout (made with Business Reviews Pro)
+// is shown with the Default layout.
+export const FREE_LAYOUTS = ['default', 'grid1', 'grid2', 'grid3'];
+export const getLayout = layout => FREE_LAYOUTS.includes(layout) ? layout : 'default';
+
+// Printed by the plugin before its scripts. Pages cached before 1.0.24 printed it as grbbData.
+export const getScriptData = () => window.businessReviewData || window.grbbData || {};
+
+export const ajaxUrl = (action, params = {}) => {
+    const { ajaxUrl: url = '', nonce = '' } = getScriptData();
+    const query = new URLSearchParams({ action, nonce, ...params });
+    return `${url}?${query.toString()}`;
 }
 
 

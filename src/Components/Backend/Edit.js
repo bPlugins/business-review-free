@@ -29,7 +29,7 @@ const Edit = props => {
 	useEffect(() => tabController(), [isSelected]);
 	const [activeIndex, setActiveIndex] = useState(0);
 
-	const id = `grbbBusinessReview-${clientId}`
+	const id = `business-review-${clientId}`
 
 	return <div {...useBlockProps()}>
 		{CPTType === "grbb" && <CopyShortcode shortcode={shortcode} />}

@@ -1,17 +1,18 @@
 import { __ } from '@wordpress/i18n';
 import { useEffect, useRef } from 'react';
 import { withSelect } from '@wordpress/data';
-import 'react-toastify/dist/ReactToastify.css';
 
 import Default from './Components/layout/Default';
 import Grid1 from './Components/layout/Grid1';
 import Grid2 from './Components/layout/Grid2';
 import Grid3 from './Components/layout/Grid3';
 import icons from './utils/icons';
+import { getLayout } from './utils/functions';
 
 const Reviews = (props) => {
 	const { attributes, isBackend = false, reFetch, apiData, isLoading, reviews, reFetchData, loading } = props;
-	const { columns, layout } = attributes;
+	const { columns } = attributes;
+	const layout = getLayout(attributes.layout);
 
 	const { setConfig } = wp.data.dispatch('business-review');
 	const initDom = useRef();

@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, reviews, business, Facebook, Google
 Requires at least: 6.5
 Tested up to: 7.0
-Stable tag: 1.0.21
+Stable tag: 1.0.23
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -161,6 +161,14 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.0.23 - 2 December, 2026 =
+* New: Black Friday deal page under the Business Reviews menu, with live sale prices and a countdown. It shows only until the sale ends, and only on sites without Pro.
+* Update: The Black Friday banners and the link on the Plugins page now open the deal page.
+
+= 1.0.22 - 17 November, 2026 =
+* New: Added Black Friday / Cyber Monday promotional banner and dashboard notifications.
+* Update: Added Black Friday special discount action link and UI enhancements.
+
 = 1.0.21 - 19 August, 2026 =
 * Fix: Resolved Plugin Check (PCP) escaping, parse_url(), suppress_filters, and global-variable-prefix issues.
 
@@ -238,6 +246,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.0.22 =
+Upgrade to 1.0.22 for Black Friday promotions and latest UI improvements.
 
 = 1.0.20 - 17 August, 2026 =
 * Update: Version compatibility bump to 1.0.20.

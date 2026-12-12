@@ -1,39 +1,27 @@
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
-import Welcome from '../../../../bpl-tools/Admin/Welcome';
-import Demos from '../../../../bpl-tools/Admin/Demos';
-import Pricing from '../../../../bpl-tools/Admin/Pricing';
-import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
-import Activation from '../../../../bpl-tools/Admin/Activation';
-import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
-import { Settings } from '../../../../bpl-tools/Admin';
+// The free variant: no plan flag and no Pro ad panel in this bundle.
+import Welcome from '../../../../bpl-tools/Admin/Welcome/Free';
+import Demos from './Demos';
+import Pricing from './Pricing';
+import FeatureCompare from './FeatureCompare';
+import Settings from '../../../../bpl-tools/Admin/Settings';
 
 import Layout from './Layout';
-import { demoInfo, pricingInfo, settingsInfo, welcomeInfo } from '../utils/data';
+import { demoInfo, settingsInfo, welcomeInfo } from '../utils/data';
 
 const App = (props) => {
-    const { isPremium, adminUrl } = props;
+    const { adminUrl } = props;
 
     return <Router>
         <Routes>
             <Route path='/' element={<Layout {...props} />}>
-
-
                 <Route index element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
                 <Route path='welcome' element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
-
-
                 <Route path='demos' element={<Demos {...props} demoInfo={demoInfo} />} />
-
-                {!isPremium && <Route path='pricing'
-                    element={<Pricing pricingInfo={pricingInfo} options={{}} {...props} />} />}
-
-                {!isPremium && <Route path='feature-comparison'
-                    element={<FeatureCompare plans={['free', 'pro']} {...props} />} />}
-
-                <Route path='activation' element={<Activation {...props} />} />
+                <Route path='pricing' element={<Pricing />} />
+                <Route path='feature-comparison' element={<FeatureCompare />} />
                 <Route path='settings' element={<Settings {...props} {...settingsInfo} />} />
-                <Route path='our-plugins' element={<OurPlugins {...props} />} />
 
                 <Route path='*' element={<Navigate to='/welcome' replace />} />
             </Route>

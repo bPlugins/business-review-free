@@ -1,21 +1,6 @@
 import { __ } from '@wordpress/i18n';
 
 const options = {
-	toastSelectAnimation: [
-		{ label: __('Slide', 'business-review'), value: 'Slide' },
-		{ label: __('Flip', 'business-review'), value: 'Flip' },
-		{ label: __('Zoom', 'business-review'), value: 'Zoom' },
-		{ label: __('Bounce', 'business-review'), value: 'Bounce' },
-
-	],
-	toastOptionSelect: [
-		{ label: __('Top Left', 'business-review'), value: 'top-left' },
-		{ label: __('Top Right', 'business-review'), value: 'top-right' },
-		{ label: __('Top Center', 'business-review'), value: 'top-center' },
-		{ label: __('Bottom Left', 'business-review'), value: 'bottom-left' },
-		{ label: __('Bottom Right', 'business-review'), value: 'bottom-right' },
-		{ label: __('Bottom Center', 'business-review'), value: 'bottom-center' },
-	],
 	reviewPositionSelect: [
 		{ label: __('Google', 'business-review'), value: 'google' },
 		{ label: __('Facebook', 'business-review'), value: 'facebook' },

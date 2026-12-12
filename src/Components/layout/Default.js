@@ -10,7 +10,7 @@ import Time from '../single/Time';
 import ReviewText from '../single/ReviewText';
 
 const Structure = ({ attributes, review, logo }) => {
-    const { isProfileImg, isName, isTime, isIcon, isRatting, isDescription, showText } = attributes;
+    const { isProfileImg, isName, isTime, isIcon, isRatting, isDescription } = attributes;
     const { name, photoUrl, reviewUrl, time, ratingIcon, reviewText } = review;
 
     return <div className='singleWrap defaultSingle'>
@@ -30,7 +30,7 @@ const Structure = ({ attributes, review, logo }) => {
             </div>
 
             <div className="footer">
-                <ReviewText showText={showText} isDescription={isDescription} review_text={reviewText} />
+                <ReviewText isDescription={isDescription} review_text={reviewText} />
             </div>
         </div>
     </div>

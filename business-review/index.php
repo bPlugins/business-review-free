@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Business Reviews – build trust with real customer feedback
  * Description: Simple and easy way display your Google ,Facebook and yelp business reviews in your Posts and Pages.
- * Version: 1.0.21
+ * Version: 1.0.23
  * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv2 or later
@@ -17,7 +17,7 @@ if (function_exists('grbb_fs')) {
      grbb_fs()->set_basename( true, __FILE__ );
 } else {
 
-    define( 'GRBB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) ? time() : '1.0.21' );
+    define( 'GRBB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) ? time() : '1.0.23' );
     define('GRBB_DIR', plugin_dir_url(__FILE__));
     define('GRBB_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
     define('GRBB_DIR_PATH', plugin_dir_path(__FILE__));
@@ -75,6 +75,19 @@ if (function_exists('grbb_fs')) {
             
             if( plugin_basename( __FILE__ ) == $file ) {
                 $links['go_pro'] = sprintf( '<a href="%s" style="%s" target="__blank">%s</a>', 'https://bplugins.com/products/business-reviews/#pricing', 'color:#4527a4;font-weight:bold', __( 'Go Pro!', 'business-review' ) );
+
+                if ( GRBB_Deal::isActive() ) {
+                    $links['bfcm-deal'] = sprintf(
+                        '<a href="%s" style="%s">%s</a>',
+                        esc_url( GRBB_Deal::url() ),
+                        esc_attr( 'color: #dc2626; font-weight: 700;' ),
+                        esc_html( sprintf(
+                            /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                            __( 'Get Pro Now and Save %s in this BFCM!', 'business-review' ),
+                            GRBB_Deal::offText()
+                        ) )
+                    );
+                }
             }
 
             return $links;
@@ -107,7 +120,9 @@ if (function_exists('grbb_fs')) {
             require_once plugin_dir_path(__FILE__) . 'includes/api/BusinessReviewAPI.php';
             require_once plugin_dir_path(__FILE__) . 'includes/custom-post.php';
             new GRBBB_CPT\Business_Review_Custom_Post_Type();
+            require_once plugin_dir_path(__FILE__) . 'includes/Deal.php';
             require_once plugin_dir_path(__FILE__) . 'includes/admin-menu.php';
+            require_once plugin_dir_path(__FILE__) . 'includes/BFCMNotice.php';
         }
 
         public function register_my_setting()

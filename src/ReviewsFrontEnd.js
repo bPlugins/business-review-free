@@ -5,10 +5,12 @@ import Grid2 from './Components/layout/Grid2';
 import Grid3 from './Components/layout/Grid3';
 import icons from './utils/icons';
 import useFetch from './hooks/useFetch';
+import { getLayout } from './utils/functions';
 
 const ReviewsFrontEnd = (props) => {
 	const { attributes, reFetch } = props;
-	const { columns, layout, isReviewType: isEnabled } = attributes;
+	const { columns, isReviewType: isEnabled } = attributes;
+	const layout = getLayout(attributes.layout);
 	const { reviews, loading } = useFetch(isEnabled);
 
 	if (loading || reFetch) {

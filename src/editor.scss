@@ -296,18 +296,6 @@ $primaryColor: #4527a4;
 	}
 }
 
-.grbb-toast {
-	display: flex;
-	align-items: center;
-	column-gap: 20px;
-
-	p {
-		margin: 0;
-		font-size: 11px;
-		font-weight: 500;
-	}
-}
-
 .ttpAuthorization {
 	position: relative;
 	display: flex;
@@ -456,33 +444,6 @@ $primaryColor: #4527a4;
 	}
 }
 
-
-.ttpProFeature {
-	h3 {
-		a {
-			text-decoration: underline !important;
-		}
-	}
-
-	>a {
-		border: 1px solid #4527a4 !important;
-		box-shadow: 1px 1px 0px 1px #4527a4 !important;
-		padding: 5px 10px !important;
-		border-radius: 3px !important;
-		font-size: 14px !important;
-		text-decoration: none !important;
-		color: #000;
-		cursor: pointer;
-	}
-
-}
-
-.labelClearCache {
-	padding: 0px 5px;
-	border-radius: 5px;
-	color: #fff;
-	background-color: #4527a4;
-}
 
 .clipBtnWrapper {
 	max-width: 620px;

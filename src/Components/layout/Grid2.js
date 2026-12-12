@@ -10,14 +10,14 @@ import icons from '../../utils/icons';
 
 
 const Structure = ({ attributes, review }) => {
-    const { isProfileImg, isName, isTime, isIcon, isRatting, isDescription, showText } = attributes;
+    const { isProfileImg, isName, isTime, isIcon, isRatting, isDescription } = attributes;
     const { name, photoUrl, reviewUrl, time, ratingIcon, reviewText, providedBy } = review;
 
     return <div className='singleWrap grid2Single'>
         <div className="reviewCard">
             <div className="info">
                 <Rating isRatting={isRatting} stars={ratingIcon} />
-                <ReviewText showText={showText} isDescription={isDescription} review_text={reviewText} />
+                <ReviewText isDescription={isDescription} review_text={reviewText} />
                 <ProvidedBy isIcon={isIcon} name={providedBy} />
             </div>
             <span className='angel' />

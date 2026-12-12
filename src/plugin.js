@@ -4,7 +4,7 @@ import useWPOptionMutation from './utils/useWPOptionMutation';
 import useWPOptionQuery from './utils/useWPOptionQuery';
 import icons from './utils/icons';
 import googleReviewLanguages from './utils/languages';
-import { generateString } from './utils/functions';
+import { ajaxUrl, generateString } from './utils/functions';
 import fb_prompt from './utils/fb_prompt';
 import { Label } from '../../bpl-tools/Components';
 
@@ -41,9 +41,10 @@ const Component = (props) => {
         }
     }, [data]);
 
+    const clearCache = () => fetch(ajaxUrl('business_review_clear_cache'), { credentials: 'same-origin' }).then(res => res.json()).catch(() => null);
+
     const handleClearCache = async () => {
-        const res = await fetch(`${grbbData?.ajaxUrl}?action=grbb_remove_cache&nonce=${grbbData?.nonce}`);
-        await res.json();
+        await clearCache();
         setConfig({ reFetch: true });
     }
 
@@ -62,8 +63,7 @@ const Component = (props) => {
         if (!loading) {
             const { fbAccessToken, pageID, fbPageAccessToken, ...others } = stateApiData;
             saveData({ ...others });
-            const res = await fetch(`${grbbData?.ajaxUrl}?action=grbb_remove_cache&nonce=${grbbData?.nonce}`);
-            await res.json();
+            await clearCache();
             setTimeout(() => {
                 removeToken();
                 setConfig({ reFetch: true });
@@ -99,14 +99,18 @@ const Component = (props) => {
 
                         <div className='ttpAuthorization mt15'><Button className='fbAuthBtn' onClick={async () => {
                             const state = generateString(15);
-                            const url = `https://api.bplugins.com/facebook-auth/?state=${state}`
+                            // Facebook's login opens in a pop-up on bPlugins' connector (see the readme's External Services).
+                            const url = `https://api.bplugins.com/facebook-auth/?state=${encodeURIComponent(state)}`
                             fb_prompt(url, 670, 520, function () {
-                                fetch(`${grbbData?.ajaxUrl}?action=grbb_get_access_token&state=${state}&nonce=${grbbData?.nonce}`).then(res => res.json()).then((data) => {
-                                    const { access_token, page_access_token, page_id } = data;
+                                fetch(ajaxUrl('business_review_get_access_token', { state }), { credentials: 'same-origin' }).then(res => res.json()).then((data) => {
+                                    const { access_token, page_access_token, page_id } = data || {};
+                                    if (!access_token) {
+                                        return;
+                                    }
                                     setData({ fbAccessToken: access_token, fbPageAccessToken: page_access_token, pageID: page_id });
                                     setConfig({ isLoading: false });
                                     setAccessToken(access_token);
-                                })
+                                }).catch(() => null);
                             });
 
                         }} > {__('Login with facebook', 'business-review')}</Button></div> </>}

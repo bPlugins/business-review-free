@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 
+import { ajaxUrl } from '../utils/functions';
+
 const useFetch = (isEnabled) => {
     const { google, facebook, yelp } = isEnabled;
 
@@ -12,8 +14,11 @@ const useFetch = (isEnabled) => {
     const fetchAllReviews = async (platform = 'facebook,google,yelp') => {
         setLoading(true);
         try {
-            const res = await fetch(`${grbbData?.ajaxUrl}?action=get_all_reviews&nonce=${grbbData?.nonce}&platform=${platform}`);
+            const res = await fetch(ajaxUrl('business_review_get_reviews', { platform }), { credentials: 'same-origin' });
             const data = await res.json();
+            if (!res.ok || !data || 'object' !== typeof data || false === data.success) {
+                throw new Error(data?.data?.message || 'Request failed');
+            }
             const rev = { ...reviews, ...data }
             setReviews(rev);
             setAllReviews(getAllReviews(rev));

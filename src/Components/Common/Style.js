@@ -1,26 +1,42 @@
 
 import { getBoxValue } from '../../utils/functions';
-import { getBackgroundCSS, getTypoCSS, getShadowCSS } from '../../../../bpl-tools/utils/getCSS';
+import { getBackgroundCSS, getShadowCSS } from '../../../../bpl-tools/utils/getCSS';
+
+// Block attributes are untrusted: a value may not end the declaration or the rule it is put in.
+const clean = value => {
+	if ('string' === typeof value) {
+		return value.replace(/[;{}<>\\]/g, '').replace(/@import|expression\s*\(/gi, '');
+	}
+	if (Array.isArray(value)) {
+		return value.map(clean);
+	}
+	if (value && 'object' === typeof value) {
+		return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, clean(v)]));
+	}
+	return value;
+};
+
+// The free plugin has no typography controls: it always uses these (the block.json defaults), and
+// never loads a font. Typography saved with Business Reviews Pro is ignored here.
+const typoCSS = (selector, [desktop, tablet, mobile], fontWeight, lineHeight) => `
+	${selector} { font-size: ${desktop}px; font-weight: ${fontWeight}; line-height: ${lineHeight}; }
+	@media only screen and (max-width: 1024px) { ${selector} { font-size: ${tablet}px; } }
+	@media only screen and (max-width: 640px) { ${selector} { font-size: ${mobile}px; } }
+`;
 
 const Style = ({ attributes, id }) => {
-	const { wrapperBgColor, wrapperPadding, cardBackground, cardPadding, cardBorder, cardRadius, cardShadow, cardHoverShadow, secondaryBg, quoteIconColor, nameTypo, nameColor, nameHoverColor, imgBgColor, imgBorder, imgPadding, imgRadius, imgShadow, timeTypo, timeColor, reviewTextTypo, reviewTextColor, columnGap, rowGap, postedTextColor, postedTextTypo, postedAuthor, postedAuthorTypo, showBtnColor, showBtnHoverColor } = attributes;
+	const { wrapperBgColor, wrapperPadding, cardBackground, cardPadding, cardBorder, cardRadius, cardShadow, cardHoverShadow, secondaryBg, quoteIconColor, nameColor, nameHoverColor, imgBgColor, imgBorder, imgPadding, imgRadius, imgShadow, timeColor, reviewTextColor, columnGap, rowGap, postedTextColor, postedAuthorColor } = clean(attributes);
 
-	const mainEle = `#${id}`;
+	const mainEle = `#${String(id).replace(/[^A-Za-z0-9_-]/g, '')}`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
-		${getTypoCSS('', nameTypo)?.googleFontLink}
-		${getTypoCSS('', reviewTextTypo)?.googleFontLink}
-		${getTypoCSS('', timeTypo)?.googleFontLink}
-		${getTypoCSS('', postedTextTypo)?.googleFontLink}
-		${getTypoCSS('', postedAuthorTypo)?.googleFontLink}
+		${typoCSS(`${mainEle} .singleWrap .authorName`, [14, 15, 15], 600, '135%')}
+		${typoCSS(`${mainEle} .singleWrap .reviewText p`, [14, 14, 14], 400, '133%')}
+		${typoCSS(`${mainEle} .singleWrap .reviewTime`, [12, 12, 12], 400, '135%')}
+		${typoCSS(`${mainEle} .singleWrap .providedBy p`, [12, 12, 12], 400, '135%')}
+		${typoCSS(`${mainEle} .singleWrap .providedBy a`, [14, 13, 13], 400, '135%')}
 
-		${getTypoCSS(`${mainEle} .singleWrap .authorName`, nameTypo)?.styles}
-		${getTypoCSS(`${mainEle} .singleWrap .reviewText p`, reviewTextTypo)?.styles}
-		${getTypoCSS(`${mainEle} .singleWrap .reviewTime`, timeTypo)?.styles}
-		${getTypoCSS(`${mainEle} .singleWrap .providedBy p`, postedTextTypo)?.styles}
-		${getTypoCSS(`${mainEle} .singleWrap .providedBy a`, postedAuthorTypo)?.styles}
-		
 		${mainEle} {
 			${getBackgroundCSS(wrapperBgColor)};
 			padding: ${getBoxValue(wrapperPadding)};
@@ -67,10 +83,6 @@ const Style = ({ attributes, id }) => {
 			box-shadow: ${getShadowCSS(imgShadow)};
 			padding:${getBoxValue(imgPadding)};
 		}
-
-		${mainEle} .grid4Single .reviewCard .img::after, ${mainEle} .grid4Single .reviewCard .img::before {
-			background:${imgBorder.color}
-		}
 		${mainEle} .singleWrap .reviewTime{
 			color:${timeColor};
 		}
@@ -81,13 +93,7 @@ const Style = ({ attributes, id }) => {
 			color:${postedTextColor};
 		}
 		${mainEle} .singleWrap .providedBy a{
-			color:${postedAuthor};
-		}
-		${mainEle} .expandedBtn {
-			color:${showBtnColor};
-		}
-		${mainEle} .expandedBtn:hover {
-			color:${showBtnHoverColor}
+			color:${postedAuthorColor};
 		}
 		`.replace(/\s+/g, ' ')
 	}} />;

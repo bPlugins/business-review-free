@@ -9,13 +9,13 @@ import Rating from '../single/Rating';
 import icons from '../../utils/icons';
 
 const Structure = ({ attributes, review, logo }) => {
-    const { isProfileImg, isName, isTime, isIcon, isRatting, isDescription, showText } = attributes;
+    const { isProfileImg, isName, isTime, isIcon, isRatting, isDescription } = attributes;
     const { name, photoUrl, reviewUrl, time, ratingIcon, reviewText } = review;
 
     return <div className="singleWrap grid3Single">
         <div className="reviewCard">
             <div className="heading grid3Heading">
-                <ReviewText showText={showText} isDescription={isDescription} review_text={reviewText} />
+                <ReviewText isDescription={isDescription} review_text={reviewText} />
             </div>
             <div className="profile">
                 <Image isProfileImg={isProfileImg} url={photoUrl || avatar} name={name} />

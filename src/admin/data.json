@@ -1,0 +1,82 @@
+{
+	"productId": 12846,
+	"planId": 34409,
+	"moneyBackDays": 14,
+	"pricing": [
+		{
+			"licenses": 1,
+			"price": 29
+		},
+		{
+			"licenses": 3,
+			"price": 69,
+			"featured": true
+		},
+		{
+			"licenses": null,
+			"price": 199
+		}
+	],
+	"features": [
+		{
+			"title": "Reviews from Google, Facebook and Yelp",
+			"free": true
+		},
+		{
+			"title": "Choose which platforms to show, and in which order",
+			"free": true
+		},
+		{
+			"title": "Default, Grid 1, Grid 2 and Grid 3 layouts",
+			"free": true
+		},
+		{
+			"title": "Columns, column gap and row gap for each device",
+			"free": true
+		},
+		{
+			"title": "Wrapper background, padding and radius",
+			"free": true
+		},
+		{
+			"title": "Card colors, borders, radius and shadows",
+			"free": true
+		},
+		{
+			"title": "Reviewer picture padding, border and background",
+			"free": true
+		},
+		{
+			"title": "Name, time, review text and rating icon colors",
+			"free": true
+		},
+		{
+			"title": "Show or hide the picture, name, time, icon, rating and review text",
+			"free": true
+		},
+		{
+			"title": "Shortcode for any post, page or widget area",
+			"free": true
+		},
+		{
+			"title": "Google review language and translation",
+			"free": true
+		},
+		{
+			"title": "Grid 4, Masonry and Carousel layouts",
+			"free": false
+		},
+		{
+			"title": "Reviews as toast pop-ups, with position, duration and animation",
+			"free": false
+		},
+		{
+			"title": "Typography controls for the name, time, review text and \"Posted on\" line",
+			"free": false
+		},
+		{
+			"title": "Review text limit with a Show More button",
+			"free": false
+		}
+	]
+}
