@@ -1,15 +1,5 @@
 $primaryColor: #4527a4;
 
-// Common CSS
-html {
-	scroll-behavior: smooth;
-}
-
-// Dashicon
-.dashicons {
-	font-family: dashicons !important;
-}
-
 // Block Directory
 .wp-block-grbb-business-review {
 	* {
@@ -375,7 +365,7 @@ html {
 */
 @media only screen and (min-width: 1025px) {
 	@for $i from 1 through 12 {
-		.columns-#{$i} {
+		.grbbBusinessReview.columns-#{$i} {
 			grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
 		}
 	}
@@ -383,7 +373,7 @@ html {
 
 @media only screen and (max-width: 1024px) {
 	@for $i from 1 through 12 {
-		.columns-tablet-#{$i} {
+		.grbbBusinessReview.columns-tablet-#{$i} {
 			grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
 		}
 	}
@@ -391,7 +381,7 @@ html {
 
 @media only screen and (max-width: 640px) {
 	@for $i from 1 through 12 {
-		.columns-mobile-#{$i} {
+		.grbbBusinessReview.columns-mobile-#{$i} {
 			grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
 		}
 	}

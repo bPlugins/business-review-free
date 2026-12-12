@@ -119,6 +119,7 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 * Update: Removed the usage-data opt-in and the sale notices.
 * Fix: The shortcode output is filtered, and every request is checked.
 * Fix: The Help & Demos pages send no request; their prices and pictures ship with the plugin.
+* Fix: The block's styles no longer change the rest of the page.
 * Fix: Facebook Graph API updated to v21.0.
 
 = 1.0.23 - 2 December, 2026 =

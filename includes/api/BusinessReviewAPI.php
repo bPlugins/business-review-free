@@ -29,9 +29,7 @@ if ( ! class_exists( __NAMESPACE__ . '\Api' ) ) {
 			add_action( 'wp_ajax_business_review_get_access_token', [ $this, 'getAccessToken' ] );
 			add_action( 'wp_ajax_business_review_clear_cache', [ $this, 'clearCache' ] );
 
-			// The names 1.0.23 used, for pages and scripts cached before the update.
-			add_action( 'wp_ajax_get_all_reviews', [ $this, 'getReviews' ] );
-			add_action( 'wp_ajax_nopriv_get_all_reviews', [ $this, 'getReviews' ] );
+			// The names 1.0.23 used, for editor scripts cached before the update.
 			add_action( 'wp_ajax_grbb_get_access_token', [ $this, 'getAccessToken' ] );
 			add_action( 'wp_ajax_grbb_remove_cache', [ $this, 'clearCache' ] );
 		}
