@@ -3,7 +3,7 @@
  * Plugin Name: Business Reviews – build trust with real customer feedback
  * Plugin URI: https://bplugins.com/products/business-reviews/
  * Description: Display your Google, Facebook and Yelp business reviews in your posts and pages.
- * Version: 1.0.24
+ * Version: 1.2.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -25,7 +25,7 @@ if ( function_exists( 'grbb_fs' ) ) {
 	return;
 }
 
-define( 'BUSINESS_REVIEW_VERSION', '1.0.24' );
+define( 'BUSINESS_REVIEW_VERSION', '1.2.0' );
 define( 'BUSINESS_REVIEW_FILE', __FILE__ );
 define( 'BUSINESS_REVIEW_DIR', plugin_dir_url( __FILE__ ) );
 define( 'BUSINESS_REVIEW_DIR_PATH', plugin_dir_path( __FILE__ ) );

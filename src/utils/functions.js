@@ -140,7 +140,7 @@ export const generateString = (length) => {
 export const FREE_LAYOUTS = ['default', 'grid1', 'grid2', 'grid3'];
 export const getLayout = layout => FREE_LAYOUTS.includes(layout) ? layout : 'default';
 
-// Printed by the plugin before its scripts. Pages cached before 1.0.24 printed it as grbbData.
+// Printed by the plugin before its scripts. Pages cached before 1.2.0 printed it as grbbData.
 export const getScriptData = () => window.businessReviewData || window.grbbData || {};
 
 export const ajaxUrl = (action, params = {}) => {

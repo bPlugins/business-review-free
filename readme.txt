@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, reviews, business, Facebook, Google
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.0.24
+Stable tag: 1.2.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -111,7 +111,7 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 
 == Changelog ==
 
-= 1.0.24 - 11 December, 2026 =
+= 1.2.0 - 12 December, 2026 =
 * Update: Facebook reviews are no longer limited to six.
 * Update: The whole review text is shown.
 * Update: Blocks saved with a Pro layout or Pro typography show with the Default layout and the default typography.
@@ -204,7 +204,7 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 
 == Upgrade Notice ==
 
-= 1.0.24 =
+= 1.2.0 =
 Facebook reviews are no longer limited to six, and the plugin no longer deletes data on uninstall unless you turn it on.
 
 == Source Code ==
@@ -212,9 +212,9 @@ Facebook reviews are no longer limited to six, and the plugin no longer deletes 
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**Business Reviews on GitHub**](https://github.com/bPlugins/business-review-free)
 
-The JavaScript and CSS in `build/` are compiled from the `src/` folder. It is also on GitHub: [the source of this version](https://github.com/bPlugins/business-review-free/tree/v1.0.24/src). To build them yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from the `src/` folder. It is also on GitHub: [the source of this version](https://github.com/bPlugins/business-review-free/tree/v1.2.0/src). To build them yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [business-review-free](https://github.com/bPlugins/business-review-free) at tag `v1.0.24` into a folder named `business-review`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) at tag `v2.3.0` into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [business-review-free](https://github.com/bPlugins/business-review-free) at tag `v1.2.0` into a folder named `business-review`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) at tag `v2.3.0` into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm install --omit=dev --legacy-peer-deps`.
 3. In the `business-review` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
 

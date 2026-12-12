@@ -1,6 +1,6 @@
 {
 	"name": "business-review",
-	"version": "1.0.24",
+	"version": "1.2.0",
 	"description": "Business Reviews: display Google, Facebook and Yelp reviews with a block or a shortcode.",
 	"license": "GPL-2.0-or-later",
 	"main": "build/index.js",

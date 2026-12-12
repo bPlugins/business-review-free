@@ -180,7 +180,7 @@ export const welcomeInfo = (adminUrl) => ({
     changelogsReadMoreLabel: 'View More Changelogs',
     changelogs: [
         {
-            version: '1.0.24 – 11 December, 2026',
+            version: '1.2.0 – 12 December, 2026',
             type: 'update',
             list: [
                 'Facebook reviews are no longer limited to six.',
