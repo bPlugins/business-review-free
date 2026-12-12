@@ -276,6 +276,6 @@ Used only on the Help & Demos pages under the Business Reviews admin menu, while
 
 This plugin bundles the following libraries, compiled into `build/`.
 
-* **timeago.js 4.0.2** (MIT): shows how long ago a review was written. https://github.com/hustcc/timeago.js
-* **React Router 7.7.1** (MIT): moves between the Help & Demos pages. https://github.com/remix-run/react-router
+* **timeago.js 4.3.1** (MIT): shows how long ago a review was written. https://github.com/hustcc/timeago.js
+* **React Router 7.18.7** (MIT): moves between the Help & Demos pages. https://github.com/remix-run/react-router
 * **bpl-tools v2.3.0** (GPL-2.0-or-later): dashboard components and shared editor controls. In Business Reviews it contacts no server. https://github.com/bPlugins/bpl-tools
