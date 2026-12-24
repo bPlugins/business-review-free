@@ -13,7 +13,7 @@ jobs:
     name: PHP standards and compatibility
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
@@ -28,29 +28,29 @@ jobs:
     name: Plugin Check on the built plugin
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           path: business-review
       # The version named in readme.txt (Source Code).
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: bPlugins/bpl-tools
           ref: v3.2.0
           path: bpl-tools
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.3'
-          tools: wp-cli
       - run: npm install --omit=dev
         working-directory: bpl-tools
       - run: npm ci --legacy-peer-deps
         working-directory: business-review
-      - run: npm run zip
+      - run: npm run build
         working-directory: business-review
-      - run: unzip -q business-review/business-review.zip -d dist
+      # The files `npm run zip` ships, without the translation template.
+      - run: |
+          mkdir -p dist/business-review
+          cd business-review
+          cp -R index.php uninstall.php readme.txt includes assets build ../dist/business-review/
       - uses: wordpress/plugin-check-action@v1
         with:
           build-dir: ./dist/business-review
