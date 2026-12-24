@@ -1,4 +1,10 @@
+import { safeUrl } from '../../utils/functions';
+
 const Name = ({ isName, url, name }) => {
-    return isName && <a href={url} className='authorName'>{name}</a>
+    const href = safeUrl(url);
+
+    return isName && (href
+        ? <a href={href} rel='nofollow noopener' className='grbbAuthorName'>{name}</a>
+        : <span className='grbbAuthorName'>{name}</span>)
 }
 export default Name;

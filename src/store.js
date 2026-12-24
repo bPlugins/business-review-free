@@ -2,7 +2,8 @@ import { createReduxStore, register } from "@wordpress/data";
 
 const reducer = (state = {}, action) => {
     const { data } = state;
-    const { fbAccessToken, fbPageAccessToken, ...otherData } = data;
+    // eslint-disable-next-line no-unused-vars
+    const { fbAccessToken, fbPageAccessToken, pageID, ...otherData } = data;
 
     switch (action.type) {
         case 'SET_DATA':
@@ -20,8 +21,6 @@ const initialState = {
     data: {},
     fbAuthorized: false,
     reFetch: false,
-    reviews: {},
-    allReviews: [],
     isLoading: true
 };
 
@@ -52,21 +51,13 @@ const store = createReduxStore("business-review", {
                 type: "REMOVE_ACCESS_TOKEN",
                 payload,
             }
-        },
-        setReviews: (payload) => {
-            return {
-                type: 'lsdk',
-                payload
-            }
         }
     },
 
     selectors: {
         getData: (state) => state.data,
-        getConfig: ({ data, ...other }) => other,
-        getReviews: (state) => {
-            return state.reviews;
-        }
+        // eslint-disable-next-line no-unused-vars
+        getConfig: ({ data, ...other }) => other
     },
 });
 

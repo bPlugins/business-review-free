@@ -1,3 +1,5 @@
+const path = require('path');
+const { NormalModuleReplacementPlugin } = require('webpack');
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const DependencyExtractionWebpackPlugin = require('@wordpress/dependency-extraction-webpack-plugin');
 const ESLintPlugin = require('eslint-webpack-plugin');
@@ -44,40 +46,36 @@ class StripGoogleFontsImport {
 }
 
 /**
- * Keeps the shared editor styles (bpl-tools, read-only here) inside this plugin's own controls.
- *
- * bpl-tools ships spacing helpers such as `.mt20` and a few rules for the whole editor. In the
- * editor stylesheet (`index.css`) the helpers are limited to this plugin's panels and the pop-overs
- * its controls open, the full-width rule to this block, and the editor width override is dropped.
- * `:where()` keeps each rule's specificity as it was.
+ * Drops the rules of the shared styles (bpl-tools, read-only here) that no markup in this plugin uses:
+ * sale notices, the video pop-up, the old date picker, and the block icon colour (this plugin's icon has
+ * no `bPlBlockIcon` class, so the rule only reached other plugins' icons).
  */
-class ScopeSharedEditorCss {
+class DropUnusedCss {
 	apply(compiler) {
 		const { Compilation, sources } = compiler.webpack;
 		const postcss = require('postcss');
-		const scope = ':where(.bPlPanelBody, .bPlTabPanel, .grbbPanelBody, .components-popover)';
-		const isHelper = selector => /^\.(mt|mb|ml|mr|gap)\d+$/.test(selector.trim());
+		const unused = /\.(?:onSale|bPlNowEditing|rateUs|pricingSave|fcSave|bPlVideoModal\w*|bPlBlockIcon|CalendarDay\w*|DayPickerNavigation\w*)(?![\w-])/;
+		const unusedKeyframes = /^bPlVideo(?:FadeIn|Pop)$/;
 
-		const scopeRule = rule => {
-			const selectors = rule.selectors.map(s => s.trim());
-
-			if ('.edit-post-visual-editor .editor-styles-wrapper' === selectors.join(',')) {
-				rule.remove();
-			} else if (selectors.every(s => /\[data-align=full\]$/.test(s) && /^\.(block-editor-block-list__block|wp-block)\[/.test(s))) {
-				rule.selectors = ['.wp-block-grbb-business-review[data-align=full]'];
-			} else if (selectors.every(isHelper) || '.components-button.has-icon .dashicon' === selectors.join(',')) {
-				rule.selectors = selectors.map(s => `${scope} ${s}`);
-			}
-		};
-
-		compiler.hooks.thisCompilation.tap('ScopeSharedEditorCss', compilation => {
-			compilation.hooks.processAssets.tap({ name: 'ScopeSharedEditorCss', stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 2 }, assets => {
-				if (!assets['index.css']) {
-					return;
-				}
-				const root = postcss.parse(assets['index.css'].source().toString());
-				root.walkRules(scopeRule);
-				compilation.updateAsset('index.css', new sources.RawSource(root.toString()));
+		compiler.hooks.thisCompilation.tap('DropUnusedCss', compilation => {
+			compilation.hooks.processAssets.tap({ name: 'DropUnusedCss', stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 3 }, assets => {
+				['index.css', 'admin-dashboard.css'].filter(name => assets[name]).forEach(name => {
+					const root = postcss.parse(assets[name].source().toString());
+					root.walkRules(rule => {
+						const used = rule.selectors.filter(selector => !unused.test(selector));
+						if (!used.length) {
+							rule.remove();
+						} else if (used.length < rule.selectors.length) {
+							rule.selectors = used;
+						}
+					});
+					root.walkAtRules(atRule => {
+						if ((/keyframes$/.test(atRule.name) && unusedKeyframes.test(atRule.params)) || (atRule.nodes && !atRule.nodes.length)) {
+							atRule.remove();
+						}
+					});
+					compilation.updateAsset(name, new sources.RawSource(root.toString()));
+				});
 			});
 		});
 	}
@@ -108,33 +106,26 @@ class AssetPhpAbspathGuard {
 	}
 }
 
+// The dashboard's two upgrade links use a plain arrow, not the library's padlock and crown.
+const neutralUpgradeIcons = new NormalModuleReplacementPlugin(/^(?:\.\.\/)+utils\/icons$/, resource => {
+	if (/[\\/]bpl-tools[\\/]Admin[\\/](?:Header|Welcome[\\/]Overview)[\\/]index\.js$/.test(resource.contextInfo.issuer)) {
+		resource.request = path.resolve(__dirname, 'src/admin/utils/upgradeIcons.js');
+	}
+});
+
 module.exports = {
 	...defaultConfig,
 	entry: {
 		...defaultConfig.entry(),
+		sidebar: './src/sidebar.js',
 		'admin-dashboard': './src/admin/dashboard.js',
-	},
-	module: {
-		...defaultConfig.module,
-		rules: [
-			...defaultConfig.module.rules,
-			{
-				test: /ace-builds.*snippets[\\/]html\.js$/,
-				loader: 'string-replace-loader',
-				options: {
-					multiple: [
-						{ search: 'https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js', replace: '' },
-						{ search: 'https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js', replace: '' }
-					]
-				}
-			}
-		]
 	},
 	plugins: [
 		...plugins,
 		new ESLintPlugin(),
 		new StripGoogleFontsImport(),
-		new ScopeSharedEditorCss(),
+		new DropUnusedCss(),
+		neutralUpgradeIcons,
 		new AssetPhpAbspathGuard()
 	],
 	optimization: {}

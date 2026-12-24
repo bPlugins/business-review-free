@@ -1,14 +1,18 @@
 
 import { cloneElement } from 'react';
 import icons from './icons';
-export const getBoxValue = object => Object.values(object).join(" ");
+import { getColor } from './css';
+
+// An http(s) address, or ''. A review's links come from another service.
+export const safeUrl = url => 'string' === typeof url && /^https?:\/\//i.test(url) ? url : '';
 
 export const getStar = (value, color) => {
     let rating = [];
+    const fill = getColor(color, 'currentColor');
     for (let i = 1; i <= 5; i++) {
         if (i <= value) {
             rating.push(
-                cloneElement(icons.star(color), { key: i })
+                cloneElement(icons.star(fill), { key: i })
             );
         } else {
             rating.push(
@@ -93,39 +97,6 @@ export const checkLayout = (val) => {
 
 }
 
-export const getNumber = (val) => {
-    const colGap = val;
-    const columnGap = colGap.match(/\d/g);
-    const gutterX = parseInt(columnGap.join(""));
-    return gutterX;
-
-}
-
-export const getAllReviews = (reviews, isEnabled) => {
-    const { facebook, yelp, google } = isEnabled;
-
-    const fbReviews = facebook ? reviews.facebook : [];
-    const yelpReviews = yelp ? reviews.yelp : [];
-    const googleReviews = google ? reviews.google : [];
-    const allReviews = [...fbReviews, ...yelpReviews, ...googleReviews];
-
-    return allReviews;
-}
-
-export const getSingleData = (allReviews, index, ratingIconColors) => {
-    const { google, facebook, yelp } = ratingIconColors;
-
-    const review = allReviews[index];
-    const data = review?.author_url ? getGoogleFormattedData(review, google) :
-        review?.id ? getYelpFormattedData(review, yelp) :
-            review?.reviewer ? (getFBFormattedData(review, facebook)) :
-                {};
-
-    return data;
-}
-
-
-
 // A random value for the Facebook login's "state".
 export const generateString = (length) => {
     const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -149,4 +120,4 @@ export const ajaxUrl = (action, params = {}) => {
     return `${url}?${query.toString()}`;
 }
 
-
+export const getWrapperClass = (layout, columns) => `grbbBusinessReview grbbLayout-${layout} grbbColumns-${columns?.desktop} grbbColumnsTablet-${columns?.tablet} grbbColumnsMobile-${columns?.mobile}`;

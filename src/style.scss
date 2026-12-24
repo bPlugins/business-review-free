@@ -30,27 +30,27 @@ $primaryColor: #4527a4;
 			height: auto !important;
 		}
 
-		&.default {
-			.singleWrap {
+		&.grbbLayout-default {
+			.grbbSingleWrap {
 				border-radius: 5px;
 				height: 100%;
 
-				.reviewCard {
+				.grbbReviewCard {
 					height: 100%;
 				}
 
-				.heading {
+				.grbbHeading {
 					display: flex;
 					justify-content: space-between;
 					align-items: center;
 					width: 100%;
 
-					.profile {
+					.grbbProfile {
 						display: flex;
 						column-gap: 5px;
 						align-items: center;
 
-						.img {
+						.grbbImg {
 							width: 60px;
 							height: 60px;
 							border-radius: 50%;
@@ -63,11 +63,11 @@ $primaryColor: #4527a4;
 							}
 						}
 
-						.nameTime {
+						.grbbNameTime {
 							flex: 1;
 						}
 
-						a {
+						.grbbAuthorName {
 							text-decoration: none;
 							margin: 0 0 2px;
 							text-transform: capitalize;
@@ -79,16 +79,16 @@ $primaryColor: #4527a4;
 							}
 						}
 
-						.reviewTime {
+						.grbbReviewTime {
 							font-size: 14px;
 						}
 					}
 
-					.providerLogo {
+					.grbbProviderLogo {
 						text-align: right;
 					}
 
-					.rating {
+					.grbbRating {
 						// white-space: nowrap;
 
 						svg {
@@ -101,7 +101,7 @@ $primaryColor: #4527a4;
 					}
 				}
 
-				.reviewText {
+				.grbbReviewText {
 					p {
 						margin-top: 10px;
 						margin: 10px 0 0 0px;
@@ -110,20 +110,20 @@ $primaryColor: #4527a4;
 			}
 		}
 
-		&.grid1 {
-			.singleWrap {
+		&.grbbLayout-grid1 {
+			.grbbSingleWrap {
 				line-height: normal;
 
-				.reviewCard {
+				.grbbReviewCard {
 					height: 100%;
 				}
 
-				.profile {
+				.grbbProfile {
 					display: flex;
 					column-gap: 15px;
 				}
 
-				.img {
+				.grbbImg {
 					width: 44px;
 					height: 44px;
 
@@ -135,13 +135,13 @@ $primaryColor: #4527a4;
 					}
 				}
 
-				.nameTime {
-					a {
+				.grbbNameTime {
+					.grbbAuthorName {
 						text-decoration: none;
 						line-height: normal;
 					}
 
-					.rating {
+					.grbbRating {
 
 						svg {
 							margin-right: 3px;
@@ -152,13 +152,13 @@ $primaryColor: #4527a4;
 						}
 					}
 
-					.reviewTime {
+					.grbbReviewTime {
 						font-weight: 400;
 						font-size: 12px;
 					}
 				}
 
-				.reviewText {
+				.grbbReviewText {
 					margin-top: 10px;
 
 					p {
@@ -169,10 +169,10 @@ $primaryColor: #4527a4;
 					}
 				}
 
-				.providedBy {
+				.grbbProvidedBy {
 					margin-top: 20px;
 
-					.text {
+					.grbbText {
 						font-size: 12px;
 						font-weight: 500;
 						margin: 0;
@@ -180,7 +180,7 @@ $primaryColor: #4527a4;
 
 					}
 
-					.provider {
+					.grbbProvider {
 						font-size: 30px;
 						font-weight: 600;
 						text-decoration: none;
@@ -191,17 +191,17 @@ $primaryColor: #4527a4;
 			}
 		}
 
-		&.grid2 {
-			.singleWrap {
+		&.grbbLayout-grid2 {
+			.grbbSingleWrap {
 				position: relative;
 
-				.reviewCard {
+				.grbbReviewCard {
 					position: relative;
 					z-index: 3;
 					height: 80%;
 					z-index: 0;
 
-					.angel,
+					.grbbAngel,
 					&::after {
 						width: 0;
 						height: 0;
@@ -210,7 +210,7 @@ $primaryColor: #4527a4;
 						transform: translateY(100%);
 					}
 
-					.angel {
+					.grbbAngel {
 						width: 16px;
 						height: 14px;
 						clip-path: polygon(0 0, 50% 100%, 100% 0);
@@ -224,13 +224,13 @@ $primaryColor: #4527a4;
 						z-index: 1;
 					}
 
-					.info {
+					.grbbInfo {
 						display: flex;
 						flex-direction: column;
 						border-radius: 24px;
 						height: 100%;
 
-						.rating {
+						.grbbRating {
 							margin-bottom: 5px;
 
 							svg {
@@ -242,21 +242,21 @@ $primaryColor: #4527a4;
 							}
 						}
 
-						.reviewText {
+						.grbbReviewText {
 							p {
 								margin: 0;
 								width: 80%;
 							}
 						}
 
-						.providedBy {
+						.grbbProvidedBy {
 							margin-top: auto;
 
-							.text {
+							.grbbText {
 								margin: 0;
 							}
 
-							.provider {
+							.grbbProvider {
 								text-decoration: none;
 
 								&:hover {
@@ -267,14 +267,14 @@ $primaryColor: #4527a4;
 					}
 				}
 
-				.profile {
+				.grbbProfile {
 					display: flex;
 					align-items: center;
 					column-gap: 20px;
 					padding-left: 20px;
 					padding-top: 15px;
 
-					.img {
+					.grbbImg {
 						width: 44px;
 						height: 44px;
 
@@ -286,8 +286,8 @@ $primaryColor: #4527a4;
 						}
 					}
 
-					.nameTime {
-						a {
+					.grbbNameTime {
+						.grbbAuthorName {
 							text-decoration: none;
 						}
 					}
@@ -295,21 +295,21 @@ $primaryColor: #4527a4;
 			}
 		}
 
-		&.grid3 {
-			.reviewCard {
+		&.grbbLayout-grid3 {
+			.grbbReviewCard {
 				overflow: hidden;
 				text-align: center;
 				height: 100%;
 			}
 
-			.grid3Heading {
+			.grbbGrid3Heading {
 				color: #fff;
 				padding: 2.125rem 2.5rem 4.75rem;
 				position: relative;
 				z-index: 0;
 			}
 
-			.grid3Heading:before {
+			.grbbGrid3Heading:before {
 				content: "\201C";
 				font-family: 'FontAwesome';
 				color: rgba(255, 255, 255, 0.3);
@@ -320,12 +320,12 @@ $primaryColor: #4527a4;
 				z-index: -1;
 			}
 
-			.profile {
+			.grbbProfile {
 				padding: 3.5rem 1rem 2.875rem;
 				position: relative;
 			}
 
-			.img {
+			.grbbImg {
 
 				background: #fff;
 				border-radius: 50%;
@@ -342,7 +342,7 @@ $primaryColor: #4527a4;
 				}
 			}
 
-			.providerLogo {
+			.grbbProviderLogo {
 				position: absolute;
 				top: 30px;
 				right: 50%;
@@ -364,24 +364,24 @@ $primaryColor: #4527a4;
 *column set
 */
 @media only screen and (min-width: 1025px) {
-	@for $i from 1 through 12 {
-		.grbbBusinessReview.columns-#{$i} {
+	@for $i from 1 through 6 {
+		.grbbBusinessReview.grbbColumns-#{$i} {
 			grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
 		}
 	}
 }
 
 @media only screen and (max-width: 1024px) {
-	@for $i from 1 through 12 {
-		.grbbBusinessReview.columns-tablet-#{$i} {
+	@for $i from 1 through 6 {
+		.grbbBusinessReview.grbbColumnsTablet-#{$i} {
 			grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
 		}
 	}
 }
 
 @media only screen and (max-width: 640px) {
-	@for $i from 1 through 12 {
-		.grbbBusinessReview.columns-mobile-#{$i} {
+	@for $i from 1 through 6 {
+		.grbbBusinessReview.grbbColumnsMobile-#{$i} {
 			grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
 		}
 	}

@@ -1,5 +1,5 @@
 const Rating = ({ isRatting, stars }) => {
-    return isRatting && <div className="rating">
+    return isRatting && <div className="grbbRating">
         {stars}
     </div>
 }

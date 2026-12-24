@@ -1,20 +1,6 @@
-
-import { getBoxValue } from '../../utils/functions';
-import { getBackgroundCSS, getShadowCSS } from '../../../../bpl-tools/utils/getCSS';
-
-// Block attributes are untrusted: a value may not end the declaration or the rule it is put in.
-const clean = value => {
-	if ('string' === typeof value) {
-		return value.replace(/[;{}<>\\]/g, '').replace(/@import|expression\s*\(/gi, '');
-	}
-	if (Array.isArray(value)) {
-		return value.map(clean);
-	}
-	if (value && 'object' === typeof value) {
-		return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, clean(v)]));
-	}
-	return value;
-};
+import metadata from '../../block.json';
+import { getBackground, getBorder, getBox, getColor, getLength, getShadow } from '../../utils/css';
+import { getBackgroundCSS } from '../../../../bpl-tools/utils/getCSS';
 
 // The free plugin has no typography controls: it always uses these (the block.json defaults), and
 // never loads a font. Typography saved with Business Reviews Pro is ignored here.
@@ -25,75 +11,85 @@ const typoCSS = (selector, [desktop, tablet, mobile], fontWeight, lineHeight) =>
 `;
 
 const Style = ({ attributes, id }) => {
-	const { wrapperBgColor, wrapperPadding, cardBackground, cardPadding, cardBorder, cardRadius, cardShadow, cardHoverShadow, secondaryBg, quoteIconColor, nameColor, nameHoverColor, imgBgColor, imgBorder, imgPadding, imgRadius, imgShadow, timeColor, reviewTextColor, columnGap, rowGap, postedTextColor, postedAuthorColor } = clean(attributes);
+	// Each value is validated; an invalid one is replaced by the block.json default.
+	const byDefault = key => metadata.attributes[key].default;
+	const color = key => getColor(attributes[key], byDefault(key));
+	const length = key => getLength(attributes[key], byDefault(key));
+	const box = key => getBox(attributes[key], byDefault(key));
+	const border = key => getBorder(attributes[key], byDefault(key));
+	const background = key => getBackgroundCSS(getBackground(attributes[key], byDefault(key)));
+
+	// Grid 2's arrow follows the card's border.
+	const cardBorderWidth = getLength(attributes.cardBorder?.width, '0px').replace(/^0?$/, '0px');
+	const cardBorderColor = getColor(attributes.cardBorder?.color, byDefault('cardBorder').color);
 
 	const mainEle = `#${String(id).replace(/[^A-Za-z0-9_-]/g, '')}`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
-		${typoCSS(`${mainEle} .singleWrap .authorName`, [14, 15, 15], 600, '135%')}
-		${typoCSS(`${mainEle} .singleWrap .reviewText p`, [14, 14, 14], 400, '133%')}
-		${typoCSS(`${mainEle} .singleWrap .reviewTime`, [12, 12, 12], 400, '135%')}
-		${typoCSS(`${mainEle} .singleWrap .providedBy p`, [12, 12, 12], 400, '135%')}
-		${typoCSS(`${mainEle} .singleWrap .providedBy a`, [14, 13, 13], 400, '135%')}
+		${typoCSS(`${mainEle} .grbbSingleWrap .grbbAuthorName`, [14, 15, 15], 600, '135%')}
+		${typoCSS(`${mainEle} .grbbSingleWrap .grbbReviewText p`, [14, 14, 14], 400, '133%')}
+		${typoCSS(`${mainEle} .grbbSingleWrap .grbbReviewTime`, [12, 12, 12], 400, '135%')}
+		${typoCSS(`${mainEle} .grbbSingleWrap .grbbProvidedBy p`, [12, 12, 12], 400, '135%')}
+		${typoCSS(`${mainEle} .grbbSingleWrap .grbbProvider`, [14, 13, 13], 400, '135%')}
 
 		${mainEle} {
-			${getBackgroundCSS(wrapperBgColor)};
-			padding: ${getBoxValue(wrapperPadding)};
+			${background('wrapperBgColor')};
+			padding: ${box('wrapperPadding')};
 		}
 		${mainEle} .grbbBusinessReview{
-			grid-gap: ${rowGap} ${columnGap};
+			grid-gap: ${length('rowGap')} ${length('columnGap')};
 		}
-		${mainEle} .reviewCard {
-			${getBackgroundCSS(cardBackground)};
-			padding: ${getBoxValue(cardPadding)};
-			border: ${getBoxValue(cardBorder)};
-			border-radius: ${cardRadius};
-			box-shadow: ${getShadowCSS(cardShadow)};
+		${mainEle} .grbbReviewCard {
+			${background('cardBackground')};
+			padding: ${box('cardPadding')};
+			border: ${border('cardBorder')};
+			border-radius: ${length('cardRadius')};
+			box-shadow: ${getShadow(attributes.cardShadow)};
 			transition: 0.3s;
 		}
-		${mainEle} .reviewCard:hover {
-			box-shadow: ${getShadowCSS(cardHoverShadow)};
+		${mainEle} .grbbReviewCard:hover {
+			box-shadow: ${getShadow(attributes.cardHoverShadow)};
 			transition: 0.3s;
 		}
-		${mainEle} .grid2Single .reviewCard .angel {
-			${getBackgroundCSS(cardBackground)}
+		${mainEle} .grbbGrid2Single .grbbReviewCard .grbbAngel {
+			${background('cardBackground')}
 		}
-		${mainEle} .grid2Single .reviewCard::after {
-			left: calc(40px - ${cardBorder?.width});
-			border: calc(8px + ${cardBorder?.width}) solid transparent;
-			border-top: calc(14px + ${cardBorder?.width}) solid ${cardBorder?.color};
+		${mainEle} .grbbGrid2Single .grbbReviewCard::after {
+			left: calc(40px - ${cardBorderWidth});
+			border: calc(8px + ${cardBorderWidth}) solid transparent;
+			border-top: calc(14px + ${cardBorderWidth}) solid ${cardBorderColor};
 		}
-		${mainEle} .singleWrap .grid3Heading {
-			${getBackgroundCSS(secondaryBg)};
+		${mainEle} .grbbSingleWrap .grbbGrid3Heading {
+			${background('secondaryBg')};
 		}
-		${mainEle} .singleWrap .grid3Heading:before{
-			color:${quoteIconColor}
+		${mainEle} .grbbSingleWrap .grbbGrid3Heading:before{
+			color:${color('quoteIconColor')}
 		}
-		${mainEle} .singleWrap .authorName{
-			color:${nameColor};
+		${mainEle} .grbbSingleWrap .grbbAuthorName{
+			color:${color('nameColor')};
 		}
-		${mainEle} .singleWrap .authorName:hover{
-			color:${nameHoverColor};
+		${mainEle} .grbbSingleWrap .grbbAuthorName:hover{
+			color:${color('nameHoverColor')};
 		}
-		${mainEle} .singleWrap .img img{
-			background:${imgBgColor};
-			border:${getBoxValue(imgBorder)};
-			border-radius: ${imgRadius};
-			box-shadow: ${getShadowCSS(imgShadow)};
-			padding:${getBoxValue(imgPadding)};
+		${mainEle} .grbbSingleWrap .grbbImg img{
+			background:${color('imgBgColor')};
+			border:${border('imgBorder')};
+			border-radius: ${length('imgRadius')};
+			box-shadow: ${getShadow(attributes.imgShadow)};
+			padding:${box('imgPadding')};
 		}
-		${mainEle} .singleWrap .reviewTime{
-			color:${timeColor};
+		${mainEle} .grbbSingleWrap .grbbReviewTime{
+			color:${color('timeColor')};
 		}
-		${mainEle} .singleWrap .reviewText p{
-			color:${reviewTextColor};
+		${mainEle} .grbbSingleWrap .grbbReviewText p{
+			color:${color('reviewTextColor')};
 		}
-		${mainEle} .singleWrap .providedBy p{
-			color:${postedTextColor};
+		${mainEle} .grbbSingleWrap .grbbProvidedBy p{
+			color:${color('postedTextColor')};
 		}
-		${mainEle} .singleWrap .providedBy a{
-			color:${postedAuthorColor};
+		${mainEle} .grbbSingleWrap .grbbProvider{
+			color:${color('postedAuthorColor')};
 		}
 		`.replace(/\s+/g, ' ')
 	}} />;

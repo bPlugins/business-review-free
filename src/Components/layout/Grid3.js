@@ -1,4 +1,3 @@
-import avatar from '../../img/avatar.svg';
 import { getFBFormattedData, getGoogleFormattedData, getYelpFormattedData } from '../../utils/functions';
 import Image from '../single/Image';
 import Name from '../single/Name';
@@ -12,15 +11,15 @@ const Structure = ({ attributes, review, logo }) => {
     const { isProfileImg, isName, isTime, isIcon, isRatting, isDescription } = attributes;
     const { name, photoUrl, reviewUrl, time, ratingIcon, reviewText } = review;
 
-    return <div className="singleWrap grid3Single">
-        <div className="reviewCard">
-            <div className="heading grid3Heading">
+    return <div className="grbbSingleWrap grbbGrid3Single">
+        <div className="grbbReviewCard">
+            <div className="grbbHeading grbbGrid3Heading">
                 <ReviewText isDescription={isDescription} review_text={reviewText} />
             </div>
-            <div className="profile">
-                <Image isProfileImg={isProfileImg} url={photoUrl || avatar} name={name} />
+            <div className="grbbProfile">
+                <Image isProfileImg={isProfileImg} url={photoUrl} name={name} />
                 <ProviderLogo isIcon={isIcon} icon={logo} />
-                <div className="nameTime">
+                <div className="grbbNameTime">
                     <Name isName={isName} url={reviewUrl} name={name} />
                     <Time isTime={isTime} time={time} />
                     <Rating isRatting={isRatting} stars={ratingIcon} />

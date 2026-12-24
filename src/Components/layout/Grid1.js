@@ -1,4 +1,3 @@
-import avatar from '../../img/avatar.svg';
 import { getFBFormattedData, getGoogleFormattedData, getYelpFormattedData } from '../../utils/functions';
 
 import Image from '../single/Image';
@@ -13,12 +12,12 @@ const Structure = ({ attributes, review }) => {
     const { isProfileImg, isName, isTime, isIcon, isRatting, isDescription } = attributes;
     const { name, photoUrl, reviewUrl, time, ratingIcon, reviewText, providedBy } = review;
 
-    return <div className='singleWrap grid1Single'>
-        <div className="reviewCard">
-            <div className="heading">
-                <div className="profile">
-                    <Image isProfileImg={isProfileImg} url={photoUrl || avatar} name={name} />
-                    <div className="nameTime">
+    return <div className='grbbSingleWrap grbbGrid1Single'>
+        <div className="grbbReviewCard">
+            <div className="grbbHeading">
+                <div className="grbbProfile">
+                    <Image isProfileImg={isProfileImg} url={photoUrl} name={name} />
+                    <div className="grbbNameTime">
                         <Name isName={isName} url={reviewUrl} name={name} />
                         <Rating isRatting={isRatting} stars={ratingIcon} />
                         <Time isTime={isTime} time={time} />
@@ -26,7 +25,7 @@ const Structure = ({ attributes, review }) => {
                 </div>
             </div>
 
-            <div className="footer">
+            <div className="grbbFooter">
                 <ReviewText isDescription={isDescription} review_text={reviewText} />
                 <ProvidedBy isIcon={isIcon} name={providedBy} />
             </div>
@@ -52,4 +51,3 @@ const Grid1 = ({ reviews, attributes }) => {
     </>
 }
 export default Grid1;
-

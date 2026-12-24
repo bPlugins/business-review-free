@@ -99,8 +99,8 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 
 == Screenshots ==
 
-1. General settings
-2. Style settings
+1. Block settings: the General tab
+2. Block settings: the Style tab
 3. Default layout
 4. Grid 1 layout
 5. Grid 2 layout
@@ -121,6 +121,13 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 * Fix: The Help & Demos pages send no request; their prices and pictures ship with the plugin.
 * Fix: The block's styles no longer change the rest of the page.
 * Fix: Facebook Graph API updated to v21.0.
+* Fix: Reviews are cleaned when they arrive: only the fields the block shows are kept, and only http and https links.
+* Fix: Color, size, border, shadow and background values are checked before they are printed.
+* Fix: Only the platforms a block shows are contacted.
+* Fix: The time of Google reviews in languages other than English.
+* Fix: No notice on the widgets screen. The Business Review sidebar loads only for administrators, in the post editor and the site editor.
+* Update: Options left in the database by earlier versions are removed.
+* Update: The block's CSS classes now start with `grbb` (for example `.reviewCard` is `.grbbReviewCard`). Custom CSS written for the old names needs the new ones.
 
 = 1.0.23 - 2 December, 2026 =
 * Update: Sale notice changes.
@@ -215,23 +222,23 @@ You can find the source code, report bugs, and contribute to the development of 
 
 The JavaScript and CSS in `build/` are compiled from the `src/` folder. It is also on GitHub: [the source of this version](https://github.com/bPlugins/business-review-free/tree/v1.2.0/src). To build them yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [business-review-free](https://github.com/bPlugins/business-review-free) at tag `v1.2.0` into a folder named `business-review`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) at tag `v2.3.0` into a folder named `bpl-tools` next to it.
-2. In the `bpl-tools` folder, run `npm install --omit=dev --legacy-peer-deps`.
+1. In an empty folder, clone [business-review-free](https://github.com/bPlugins/business-review-free) at tag `v1.2.0` into a folder named `business-review`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.0) at tag `v3.2.0` into a folder named `bpl-tools` next to it.
+2. In the `bpl-tools` folder, run `npm install --omit=dev`.
 3. In the `business-review` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release contains every file the build writes.
 
-* **Shared components that `src` imports:** [bpl-tools v2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0)
+* **Shared components that `src` imports:** [bpl-tools v3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0)
 
 == External Services ==
 
-Business Reviews reads your reviews from the services below. Each one is contacted only for the reason described, and never just because the plugin is active. Requests made by your server carry the User-Agent `BusinessReviews/<version>`, so your site's address is not sent in it.
+Business Reviews reads your reviews from the services below. Each one is contacted only for the reason described, and never just because the plugin is active. A block asks only for the platforms turned on under **Review Type**. Requests made by your server carry the User-Agent `BusinessReviews/<version>`, so your site's address is not sent in it.
 
 = Google Places API (Google reviews) =
 Used only after you enter a Google Places API key and a Place ID in the Business Review sidebar of the block editor.
 
 * **What is sent:** your server sends the Place ID, your API key and the review language you chose to Google.
-* **When:** when a page with a Business Review block or shortcode is viewed and the reviews kept by the plugin are older than a day, or after you click Save Information.
+* **When:** when your site is asked for the Google reviews and the copy it keeps is older than a day, or was cleared because you clicked Save Information. Your site is asked by the browser of anyone who opens a page with a Business Review block or shortcode that shows Google reviews, by the block editor, or by a direct request to the plugin's public address (`admin-ajax.php?action=business_review_get_reviews`). After a failed request, visitors' requests try again after 10 minutes, and requests from logged-in users who can edit posts try again at once.
 * **Endpoint:** `https://maps.googleapis.com/maps/api/place/details/json`
 * **Terms:** https://cloud.google.com/maps-platform/terms — **Privacy:** https://policies.google.com/privacy
 
@@ -239,7 +246,7 @@ Used only after you enter a Google Places API key and a Place ID in the Business
 Used only after you enter a Yelp API key and a Yelp business URL in the Business Review sidebar.
 
 * **What is sent:** your server sends the business name from the Yelp URL and your API key to Yelp.
-* **When:** as for Google above, at most once a day.
+* **When:** as for Google above, for the Yelp reviews.
 * **Endpoint:** `https://api.yelp.com/v3/businesses/`
 * **Terms:** https://terms.yelp.com/developers/api_terms/ — **Privacy:** https://terms.yelp.com/privacy/en_us/
 
@@ -247,14 +254,14 @@ Used only after you enter a Yelp API key and a Yelp business URL in the Business
 Used only after a site administrator clicks **Login with facebook** in the Business Review sidebar and approves access to a Facebook Page.
 
 * **What is sent:** your server sends the Facebook access token, the Page ID and the Page's access token to Facebook, to read the Page's list and its reviews (ratings).
-* **When:** as for Google above, at most once a day. **Remove Authorization** in the sidebar deletes the tokens from your site.
+* **When:** as for Google above, for the Facebook reviews. **Remove Authorization** in the sidebar deletes the tokens from your site.
 * **Endpoint:** `https://graph.facebook.com/v21.0/` (`me/accounts` and `{page-id}/ratings`)
 * **Terms:** https://developers.facebook.com/terms/ — **Privacy:** https://www.facebook.com/privacy/policy/
 
 = bPlugins Facebook connector (Facebook login) =
 Facebook only gives Page tokens to a registered Facebook app, so the Facebook login runs through bPlugins' app. It is used only when a site administrator clicks **Login with facebook**.
 
-* **What is sent:** a pop-up opens `https://api.bplugins.com/facebook-auth/` with a random code made in your browser, and you log in to Facebook there. After you approve, Facebook hands bPlugins' app the access tokens for the Page you chose. Your server then sends the same random code to `https://api.bplugins.com/wp-json/facebook/v1/get-token` and receives those tokens, which are saved in your site's settings. Nothing about your posts, your users or your visitors is sent.
+* **What is sent:** a pop-up opens `https://api.bplugins.com/facebook-auth/` with a random code made in your browser, and you log in to Facebook there. After you approve, Facebook hands bPlugins' app the access tokens for the Page you chose. Your server then sends the same random code to `https://api.bplugins.com/wp-json/facebook/v1/get-token` and receives those tokens, which are saved in your site's settings. bPlugins does not keep the tokens. Nothing about your posts, your users or your visitors is sent.
 * **Terms:** https://bplugins.com/terms-of-service/ — **Privacy:** https://bplugins.com/privacy-policy/
 
 = Reviewer pictures and profile links =
@@ -278,4 +285,4 @@ This plugin bundles the following libraries, compiled into `build/`.
 
 * **timeago.js 4.3.1** (MIT): shows how long ago a review was written. https://github.com/hustcc/timeago.js
 * **React Router 7.18.7** (MIT): moves between the Help & Demos pages. https://github.com/remix-run/react-router
-* **bpl-tools v2.3.0** (GPL-2.0-or-later): dashboard components and shared editor controls. In Business Reviews it contacts no server. https://github.com/bPlugins/bpl-tools
+* **bpl-tools v3.2.0** (GPL-2.0-or-later): dashboard components and shared editor controls. In Business Reviews it contacts no server. https://github.com/bPlugins/bpl-tools

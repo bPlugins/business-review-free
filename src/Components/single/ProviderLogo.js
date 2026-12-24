@@ -1,5 +1,5 @@
 const ProviderLogo = ({ isIcon, icon }) => {
-    return isIcon && <div className="providerLogo">
+    return isIcon && <div className="grbbProviderLogo">
         {icon}
     </div>
 }

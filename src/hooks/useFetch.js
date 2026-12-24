@@ -1,73 +1,60 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { ajaxUrl } from '../utils/functions';
 
-const useFetch = (isEnabled) => {
-    const { google, facebook, yelp } = isEnabled;
+const PLATFORMS = ['facebook', 'google', 'yelp'];
 
-    const [reviews, setReviews] = useState({});
-    const [allReviews, setAllReviews] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(false);
-    // const [fetchedReviews, setFetchedReviews] = useState({});
+// Asks this site for the reviews of the platforms the block shows, each one once.
+const useFetch = (isReviewType) => {
+	const enabled = PLATFORMS.filter(platform => isReviewType?.[platform]);
 
-    const fetchAllReviews = async (platform = 'facebook,google,yelp') => {
-        setLoading(true);
-        try {
-            const res = await fetch(ajaxUrl('business_review_get_reviews', { platform }), { credentials: 'same-origin' });
-            const data = await res.json();
-            if (!res.ok || !data || 'object' !== typeof data || false === data.success) {
-                throw new Error(data?.data?.message || 'Request failed');
-            }
-            const rev = { ...reviews, ...data }
-            setReviews(rev);
-            setAllReviews(getAllReviews(rev));
+	const [reviews, setReviews] = useState({});
+	const [loading, setLoading] = useState(enabled.length > 0);
 
-        } catch (error) {
-            setError(error.message);
-        }
-        finally {
-            setLoading(false);
-        }
-    }
+	const requested = useRef([]);
+	const pending = useRef(0);
+	const round = useRef(0);
 
-    const getAllReviews = (reviews) => {
-        const fbReviews = facebook ? (reviews?.facebook || []) : [];
-        const yelpReviews = yelp ? (reviews?.yelp || []) : [];
-        const googleReviews = google ? (reviews?.google || []) : [];
-        const allRev = [...fbReviews, ...yelpReviews, ...googleReviews];
-        return allRev;
-    }
+	const load = async (platforms) => {
+		const current = round.current;
+		requested.current = [...requested.current, ...platforms];
+		pending.current++;
+		setLoading(true);
 
-    useEffect(() => {
-        fetchAllReviews('facebook,google,yelp');
-    }, [])
+		try {
+			const res = await fetch(ajaxUrl('business_review_get_reviews', { platform: platforms.join(',') }), { credentials: 'same-origin' });
+			const data = await res.json();
+			// An answer from before a re-fetch is out of date.
+			if (res.ok && data && 'object' === typeof data && false !== data.success && current === round.current) {
+				setReviews(prev => ({ ...prev, ...data }));
+			}
+		} catch (error) {
+			// No reviews are shown.
+		} finally {
+			pending.current--;
+			if (!pending.current) {
+				setLoading(false);
+			}
+		}
+	};
 
-    useEffect(() => {
-        const allRev = getAllReviews(reviews);
-        const enabled = Object.keys(isEnabled).filter(item => isEnabled[item]).filter(item => {
-            return !reviews[item]?.length;
-        });
+	useEffect(() => {
+		const missing = enabled.filter(platform => !requested.current.includes(platform));
+		if (missing.length) {
+			load(missing);
+		}
+	}, [enabled.join()]);
 
-        if (enabled.length > 0 && !loading) {
-            fetchAllReviews(enabled.join(','));
-        } else {
-            if (allRev.length != allReviews.length) {
-                setLoading(true);
-                setAllReviews(allRev);
-                setTimeout(() => {
-                    setLoading(false)
-                }, 10);
-            }
-        }
+	// After the keys change.
+	const reFetchData = () => {
+		round.current++;
+		requested.current = [];
+		setReviews({});
+		if (enabled.length) {
+			load(enabled);
+		}
+	};
 
-    }, [isEnabled]);
-
-
-    const reFetchData = (platform = 'facebook,google,yelp') => {
-        fetchAllReviews(platform);
-    }
-
-    return { reviews, allReviews, reFetchData, loading, error }
-}
+	return { reviews, reFetchData, loading };
+};
 export default useFetch;

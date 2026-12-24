@@ -49,18 +49,6 @@ foreach ( [ 'business_review_yelp_reviews', 'business_review_google_reviews', 'b
 }
 
 // Left by earlier versions: their error list, flags, the usage-data opt-in and the Black Friday banner.
-foreach ( [ 'grbb_api_errors', 'grbb_is_premium', 'grbb_delete_data_on_uninstall', 'business-review-opt_in', 'business-review-marketing-allowed', 'business-review-redirect' ] as $business_review_option ) {
-	delete_option( $business_review_option );
-}
-delete_metadata( 'user', 0, 'grbb_bfcm_2026_dismissed', '', true );
-
-// The opt-in list is shared with other plugins: only this plugin's entries are removed from it.
-$business_review_accounts = get_option( 'fs_lite_accounts' );
-if ( is_array( $business_review_accounts ) ) {
-	foreach ( $business_review_accounts as $business_review_type => $business_review_entries ) {
-		if ( is_array( $business_review_entries ) ) {
-			unset( $business_review_accounts[ $business_review_type ]['business-review'] );
-		}
-	}
-	update_option( 'fs_lite_accounts', $business_review_accounts, false );
-}
+require_once __DIR__ . '/includes/legacy-data.php';
+BusinessReview\LegacyData::delete();
+delete_option( BusinessReview\LegacyData::VERSION_OPTION );

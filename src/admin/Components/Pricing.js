@@ -10,7 +10,7 @@ const Pricing = () => {
 	const [openFaq, setOpenFaq] = useState(0);
 
 	const faqs = [
-		{ q: __('Can I upgrade my plan later?', 'business-review'), a: __('Yes - you can upgrade any time from your account. We prorate the difference automatically.', 'business-review') },
+		{ q: __('Can I upgrade my plan later?', 'business-review'), a: __('Yes. To move to a plan with more sites, contact us and pay the difference.', 'business-review') },
 		{ q: __('Will I receive updates if I purchase a lifetime license?', 'business-review'), a: __('Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees.', 'business-review') },
 		{
 			q: __('Do you offer refunds?', 'business-review'),
@@ -31,7 +31,7 @@ const Pricing = () => {
 		<header className='pricingHero'>
 			<span className='pricingEyebrow'>{__('Pricing', 'business-review')}</span>
 			<h1>{__('Pick the plan that fits your project', 'business-review')}</h1>
-			<p>{__('Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time.', 'business-review')}</p>
+			<p>{__('Same powerful features on every plan — just choose how many sites you need. Each one is a one-time payment.', 'business-review')}</p>
 		</header>
 
 		<div className='pricingPlans'>

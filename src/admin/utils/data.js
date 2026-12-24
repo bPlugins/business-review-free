@@ -186,6 +186,7 @@ export const welcomeInfo = (adminUrl) => ({
                 'The whole review text is shown.',
                 'Removed the usage-data opt-in and the sale banners.',
                 'Nothing is deleted on uninstall unless you turn it on under Settings.',
+                'The block\'s CSS classes now start with "grbb": update any custom CSS written for the old names.',
                 'Security and code-quality improvements.'
             ]
         },

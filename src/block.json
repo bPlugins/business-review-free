@@ -14,8 +14,7 @@
 	"textdomain": "business-review",
 	"attributes": {
 		"align": {
-			"type": "string",
-			"default": ""
+			"type": "string"
 		},
 		"cId": {
 			"type": "string",
@@ -352,7 +351,6 @@
 	},
 	"example": {
 		"attributes": {
-			"preview": true,
 			"columns": {
 				"desktop": 1,
 				"tablet": 1,
@@ -360,10 +358,7 @@
 			}
 		}
 	},
-	"editorScript": [
-		"file:./index.js",
-		"wp-api"
-	],
+	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"style": "file:./view.css",
 	"render": "file:./render.php",

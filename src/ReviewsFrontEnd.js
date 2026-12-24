@@ -5,7 +5,7 @@ import Grid2 from './Components/layout/Grid2';
 import Grid3 from './Components/layout/Grid3';
 import icons from './utils/icons';
 import useFetch from './hooks/useFetch';
-import { getLayout } from './utils/functions';
+import { getLayout, getWrapperClass } from './utils/functions';
 
 const ReviewsFrontEnd = (props) => {
 	const { attributes, reFetch } = props;
@@ -17,7 +17,7 @@ const ReviewsFrontEnd = (props) => {
 		return <div className='grbbPreloader'>{icons.preLoader}</div>
 	}
 
-	return <div className={`grbbBusinessReview ${layout} columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
+	return <div className={getWrapperClass(layout, columns)}>
 		{'default' === layout && <Default attributes={attributes} reviews={reviews} />}
 		{'grid1' === layout && <Grid1 attributes={attributes} reviews={reviews} />}
 		{'grid2' === layout && <Grid2 attributes={attributes} reviews={reviews} />}

@@ -3,7 +3,6 @@ import { __ } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import { InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, PanelRow, TabPanel, ToggleControl, SelectControl, RangeControl, Notice as ProNotice, __experimentalUnitControl as UnitControl, __experimentalBorderControl as BorderControl, __experimentalBoxControl as BoxControl } from '@wordpress/components';
-import { withSelect } from '@wordpress/data';
 
 // Settings Components
 import { Label, ColorControl, Background, HelpPanel } from '../../../../../bpl-tools/Components';
@@ -28,12 +27,12 @@ const Settings = ({ attributes, setAttributes }) => {
                     <HelpPanel slug="business-review" docsLink="https://bplugins.com/docs/business-reviews" />
 
                     <PanelBody className='bPlPanelBody grbbPanelBody' title={__('Review Type', 'business-review')} initialOpen={false}>
-                        <ToggleControl label={__('Google', 'business-review')} className='mt20' labelPosition="side" checked={isReviewType.google}
+                        <ToggleControl label={__('Google', 'business-review')} className='bPlMT20' labelPosition="side" checked={isReviewType.google}
                             onChange={(val) => { setAttributes({ isReviewType: ({ ...isReviewType, google: val }) }) }} />
 
-                        <ToggleControl label={__('Facebook', 'business-review')} className='mt20' checked={isReviewType.facebook} onChange={(val) => { setAttributes({ isReviewType: ({ ...isReviewType, facebook: val }) }) }} />
+                        <ToggleControl label={__('Facebook', 'business-review')} className='bPlMT20' checked={isReviewType.facebook} onChange={(val) => { setAttributes({ isReviewType: ({ ...isReviewType, facebook: val }) }) }} />
 
-                        <ToggleControl label={__('Yelp', 'business-review')} className='mt20' checked={isReviewType.yelp} onChange={(val) => { setAttributes({ isReviewType: ({ ...isReviewType, yelp: val }) }) }} />
+                        <ToggleControl label={__('Yelp', 'business-review')} className='bPlMT20' checked={isReviewType.yelp} onChange={(val) => { setAttributes({ isReviewType: ({ ...isReviewType, yelp: val }) }) }} />
 
                         <SelectControl label={__('Top Position', 'business-review')} value={reviewPosition.top}
                             options={options.reviewPositionSelect} labelPosition="side" onChange={(val) => { setAttributes({ reviewPosition: ({ ...reviewPosition, top: val }) }) }} />
@@ -51,22 +50,22 @@ const Settings = ({ attributes, setAttributes }) => {
 
 
                     <PanelBody className='bPlPanelBody' title={__('Elements', 'business-review')} initialOpen={false}>
-                        <ToggleControl label={__('Image', 'business-review')} className='mt20' checked={isProfileImg}
+                        <ToggleControl label={__('Image', 'business-review')} className='bPlMT20' checked={isProfileImg}
                             onChange={(val) => { setAttributes({ isProfileImg: val }); }}
                         />
-                        <ToggleControl label={__('Name', 'business-review')} className='mt20' checked={isName}
+                        <ToggleControl label={__('Name', 'business-review')} className='bPlMT20' checked={isName}
                             onChange={(val) => { setAttributes({ isName: val }); }}
                         />
-                        <ToggleControl label={__('Time', 'business-review')} className='mt20' checked={isTime}
+                        <ToggleControl label={__('Time', 'business-review')} className='bPlMT20' checked={isTime}
                             onChange={(val) => { setAttributes({ isTime: val }); }}
                         />
-                        <ToggleControl label={__('Icon', 'business-review')} className='mt20' checked={isIcon}
+                        <ToggleControl label={__('Icon', 'business-review')} className='bPlMT20' checked={isIcon}
                             onChange={(val) => { setAttributes({ isIcon: val }); }}
                         />
-                        <ToggleControl label={__('Ratting', 'business-review')} className='mt20' checked={isRatting}
+                        <ToggleControl label={__('Ratting', 'business-review')} className='bPlMT20' checked={isRatting}
                             onChange={(val) => { setAttributes({ isRatting: val }); }}
                         />
-                        <ToggleControl label={__('Review Text', 'business-review')} className='mt20' checked={isDescription} onChange={(val) => { setAttributes({ isDescription: val }); }} />
+                        <ToggleControl label={__('Review Text', 'business-review')} className='bPlMT20' checked={isDescription} onChange={(val) => { setAttributes({ isDescription: val }); }} />
 
                     </PanelBody>
 
@@ -77,32 +76,32 @@ const Settings = ({ attributes, setAttributes }) => {
                         }} />
 
                         {/* column define option  */}
-                        <PanelRow className='mt20'>
+                        <PanelRow className='bPlMT20'>
                             <Label mt='0'>{__('Columns:', 'business-review')}</Label>
                             <BDevice device={device} onChange={val => setDevice(val)} />
                         </PanelRow>
                         <RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
 
                         {/* column Gap  */}
-                        <UnitControl className='mt20' label={__('Column Gap:', 'business-review')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(30), perUnit(3), emUnit(2)]} isResetValueOnUnitChange={true} />
+                        <UnitControl className='bPlMT20' label={__('Column Gap:', 'business-review')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(30), perUnit(3), emUnit(2)]} isResetValueOnUnitChange={true} />
 
                         {/* row Gap  */}
-                        <UnitControl className='mt20' label={__('Row Gap:', 'business-review')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />
+                        <UnitControl className='bPlMT20' label={__('Row Gap:', 'business-review')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />
 
-                        <ProNotice status='info' isDismissible={false} className='mt20'>{__('The Grid 4, Masonry and Carousel layouts, review pop-ups (toasts) and a review text limit are available in Business Reviews Pro, a separate plugin.', 'business-review')}</ProNotice>
+                        <ProNotice status='info' isDismissible={false} className='bPlMT20'>{__('The Grid 4, Masonry and Carousel layouts, review pop-ups (toasts) and a review text limit are available in Business Reviews Pro, a separate plugin.', 'business-review')}</ProNotice>
                     </PanelBody>
                 </>}
 
                 {'style' === tab.name && <>
                     <PanelBody className='bPlPanelBody' title={__('Wrapper', 'business-review')} initialOpen={false}>
-                        <Background className='mb10' label={__('Background:', 'business-review')} value={wrapperBgColor} onChange={val => setAttributes({ wrapperBgColor: val })} />
+                        <Background className='bPlMB10' label={__('Background:', 'business-review')} value={wrapperBgColor} onChange={val => setAttributes({ wrapperBgColor: val })} />
 
                         <BoxControl label={__('Padding', 'business-review')} values={wrapperPadding} onChange={val => setAttributes({ wrapperPadding: val })} resetValues={{ top: 0, right: 0, bottom: 0, left: 0 }} units={[pxUnit(3), emUnit(2)]} />
 
                     </PanelBody>
 
                     <PanelBody className='bPlPanelBody' title={__('Card', 'business-review')} initialOpen={false}>
-                        <Background className='mb10' label={__('Background:', 'business-review')} value={cardBackground} onChange={val => setAttributes({ cardBackground: val })} />
+                        <Background className='bPlMB10' label={__('Background:', 'business-review')} value={cardBackground} onChange={val => setAttributes({ cardBackground: val })} />
 
                         {'grid3' === layout &&
                             <Background label={__('Header background:', 'business-review')} value={secondaryBg} onChange={val => setAttributes({ secondaryBg: val })} />
@@ -110,9 +109,9 @@ const Settings = ({ attributes, setAttributes }) => {
 
                         <BoxControl label={__('Padding', 'business-review')} values={cardPadding} onChange={val => setAttributes({ cardPadding: val })} resetValues={{ top: 0, right: 0, bottom: 0, left: 0 }} units={[pxUnit(3), emUnit(2)]} />
 
-                        <BorderControl className='mt10' label={__('Border', 'business-review')} value={cardBorder} onChange={(val) => setAttributes({ cardBorder: val })} />
+                        <BorderControl className='bPlMT10' label={__('Border', 'business-review')} value={cardBorder} onChange={(val) => setAttributes({ cardBorder: val })} />
 
-                        <UnitControl className='mt20' label={__('Radius:', 'business-review')} labelPosition='left' value={cardRadius} onChange={val => setAttributes({ cardRadius: val })} units={[pxUnit(10), emUnit(2)]} isResetValueOnUnitChange={true} />
+                        <UnitControl className='bPlMT20' label={__('Radius:', 'business-review')} labelPosition='left' value={cardRadius} onChange={val => setAttributes({ cardRadius: val })} units={[pxUnit(10), emUnit(2)]} isResetValueOnUnitChange={true} />
 
                         <ShadowControl label={__('Shadow:', 'business-review')} value={cardShadow} onChange={val => setAttributes({ cardShadow: val })} />
 
@@ -128,13 +127,13 @@ const Settings = ({ attributes, setAttributes }) => {
 
                     <PanelBody className='bPlPanelBody' title={__('Image', 'business-review')} initialOpen={false}>
 
-                        <ColorControl className='mb10' label={__('Background Color', 'business-review')} value={imgBgColor} onChange={val => setAttributes({ imgBgColor: val })} defaultColor={{ color: '#000' }} />
+                        <ColorControl className='bPlMB10' label={__('Background Color', 'business-review')} value={imgBgColor} onChange={val => setAttributes({ imgBgColor: val })} defaultColor={{ color: '#000' }} />
 
                         <BoxControl label={__('Padding', 'business-review')} values={imgPadding} onChange={val => setAttributes({ imgPadding: val })} resetValues={{ top: 0, right: 0, bottom: 0, left: 0 }} units={[pxUnit(3), emUnit(2)]} />
 
-                        <BorderControl className='mt10' label={__('Border', 'business-review')} value={imgBorder} onChange={(val) => setAttributes({ imgBorder: val })} />
+                        <BorderControl className='bPlMT10' label={__('Border', 'business-review')} value={imgBorder} onChange={(val) => setAttributes({ imgBorder: val })} />
 
-                        <UnitControl className='mt10' label={__('Radius:', 'business-review')} labelPosition='left' value={imgRadius} onChange={val => setAttributes({ imgRadius: val })} units={[pxUnit(10), perUnit(100)]} isResetValueOnUnitChange={true} />
+                        <UnitControl className='bPlMT10' label={__('Radius:', 'business-review')} labelPosition='left' value={imgRadius} onChange={val => setAttributes({ imgRadius: val })} units={[pxUnit(10), perUnit(100)]} isResetValueOnUnitChange={true} />
 
                         <ShadowControl label={__('Shadow:', 'business-review')} value={imgShadow} onChange={val => setAttributes({ imgShadow: val })} />
                     </PanelBody>
@@ -187,12 +186,4 @@ const Settings = ({ attributes, setAttributes }) => {
     </>;
 };
 
-export default withSelect((select) => {
-    const { isSavingPost } = select("core/editor");
-    return {
-        isSaving: isSavingPost()
-    }
-})(Settings);
-
-
-
+export default Settings;

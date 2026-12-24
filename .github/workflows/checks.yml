@@ -1,0 +1,56 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  phpcs:
+    name: PHP standards and compatibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+      - name: Install the rules
+        run: |
+          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require wp-coding-standards/wpcs:^3.1 phpcompatibility/phpcompatibility-wp:^2.1
+      - run: $(composer global config bin-dir --absolute --quiet)/phpcs
+
+  plugin-check:
+    name: Plugin Check on the built plugin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: business-review
+      # The version named in readme.txt (Source Code).
+      - uses: actions/checkout@v4
+        with:
+          repository: bPlugins/bpl-tools
+          ref: v3.2.0
+          path: bpl-tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: wp-cli
+      - run: npm install --omit=dev
+        working-directory: bpl-tools
+      - run: npm ci --legacy-peer-deps
+        working-directory: business-review
+      - run: npm run zip
+        working-directory: business-review
+      - run: unzip -q business-review/business-review.zip -d dist
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: ./dist/business-review

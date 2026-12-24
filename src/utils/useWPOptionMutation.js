@@ -18,6 +18,10 @@ const useWPOptionMutation = (key, { dataType = "string" }) => {
         model.save().then((response) => {
           setData(prepareData(response[key], 'response'));
           setIsLoading(false);
+        }, () => {
+          // Not saved: the button can be used again.
+          setIsError(true);
+          setIsLoading(false);
         });
       } catch (error) {
         setIsError(true);

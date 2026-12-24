@@ -4,7 +4,7 @@ document.addEventListener('click', function (event) {
 	if (!input) {
 		return;
 	}
-	var tooltip = input.parentNode.querySelector('.tooltip');
+	var tooltip = input.parentNode.querySelector('.grbbTooltip');
 	var copied = function () {
 		tooltip.textContent = wp.i18n.__('Copied Successfully!', 'business-review');
 		setTimeout(function () {
