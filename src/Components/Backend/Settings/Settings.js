@@ -11,13 +11,23 @@ import { tabController } from '../../../../../bpl-tools/utils/functions';
 
 import { checkLayout, getLayout } from '../../../utils/functions';
 import options from '../../../utils/options';
+import metadata from '../../../block.json';
 
 const { generalStyleTabs, pxUnit, perUnit, emUnit } = options;
+
+// What a reset button goes back to.
+const byDefault = key => metadata.attributes[key].default;
 
 const Settings = ({ attributes, setAttributes }) => {
     const [device, setDevice] = useState('desktop');
 
     const { isReviewType, reviewPosition, layout, wrapperBgColor, isProfileImg, isName, isTime, isIcon, isRatting, isDescription, cardBackground, cardPadding, cardBorder, cardRadius, cardShadow, cardHoverShadow, secondaryBg, quoteIconColor, imgBgColor, imgPadding, imgBorder, imgRadius, imgShadow, nameColor, nameHoverColor, timeColor, reviewTextColor, ratingIconColors, wrapperPadding, columnGap, rowGap, columns, postedTextColor, postedAuthorColor } = attributes;
+
+    // Each platform has one place: picking one that is used elsewhere swaps the two.
+    const setPosition = (place, platform) => {
+        const other = Object.keys(reviewPosition).find(key => key !== place && reviewPosition[key] === platform);
+        setAttributes({ reviewPosition: { ...reviewPosition, ...(other && { [other]: reviewPosition[place] }), [place]: platform } });
+    };
 
     return <>
         <InspectorControls>
@@ -35,16 +45,12 @@ const Settings = ({ attributes, setAttributes }) => {
                         <ToggleControl label={__('Yelp', 'business-review')} className='bPlMT20' checked={isReviewType.yelp} onChange={(val) => { setAttributes({ isReviewType: ({ ...isReviewType, yelp: val }) }) }} />
 
                         <SelectControl label={__('Top Position', 'business-review')} value={reviewPosition.top}
-                            options={options.reviewPositionSelect} labelPosition="side" onChange={(val) => { setAttributes({ reviewPosition: ({ ...reviewPosition, top: val }) }) }} />
+                            options={options.reviewPositionSelect} labelPosition="side" onChange={val => setPosition('top', val)} />
 
-                        <SelectControl label={__('Middle', 'business-review')} value={reviewPosition.middle} options={options.reviewPositionSelect} labelPosition="side" onChange={(val) => {
-                            setAttributes({ reviewPosition: ({ ...reviewPosition, middle: val }) })
-                        }} />
+                        <SelectControl label={__('Middle', 'business-review')} value={reviewPosition.middle} options={options.reviewPositionSelect} labelPosition="side" onChange={val => setPosition('middle', val)} />
 
                         <SelectControl label={__('Bottom', 'business-review')} value={reviewPosition.bottom}
-                            options={options.reviewPositionSelect} labelPosition="side" onChange={(val) => {
-                                setAttributes({ reviewPosition: ({ ...reviewPosition, bottom: val }) })
-                            }} />
+                            options={options.reviewPositionSelect} labelPosition="side" onChange={val => setPosition('bottom', val)} />
 
                     </PanelBody>
 
@@ -62,7 +68,7 @@ const Settings = ({ attributes, setAttributes }) => {
                         <ToggleControl label={__('Icon', 'business-review')} className='bPlMT20' checked={isIcon}
                             onChange={(val) => { setAttributes({ isIcon: val }); }}
                         />
-                        <ToggleControl label={__('Ratting', 'business-review')} className='bPlMT20' checked={isRatting}
+                        <ToggleControl label={__('Rating', 'business-review')} className='bPlMT20' checked={isRatting}
                             onChange={(val) => { setAttributes({ isRatting: val }); }}
                         />
                         <ToggleControl label={__('Review Text', 'business-review')} className='bPlMT20' checked={isDescription} onChange={(val) => { setAttributes({ isDescription: val }); }} />
@@ -121,13 +127,13 @@ const Settings = ({ attributes, setAttributes }) => {
                     {'grid3' === layout &&
                         <PanelBody className='bPlPanelBody' title={__('Quote Icon', 'business-review')} initialOpen={false}>
                             <ColorControl label={__('Color', 'business-review')} value={quoteIconColor}
-                                onChange={val => setAttributes({ quoteIconColor: val })} />
+                                onChange={val => setAttributes({ quoteIconColor: val })} defaultColor={byDefault('quoteIconColor')} />
                         </PanelBody>
                     }
 
                     <PanelBody className='bPlPanelBody' title={__('Image', 'business-review')} initialOpen={false}>
 
-                        <ColorControl className='bPlMB10' label={__('Background Color', 'business-review')} value={imgBgColor} onChange={val => setAttributes({ imgBgColor: val })} defaultColor={{ color: '#000' }} />
+                        <ColorControl className='bPlMB10' label={__('Background Color', 'business-review')} value={imgBgColor} onChange={val => setAttributes({ imgBgColor: val })} defaultColor={byDefault('imgBgColor')} />
 
                         <BoxControl label={__('Padding', 'business-review')} values={imgPadding} onChange={val => setAttributes({ imgPadding: val })} resetValues={{ top: 0, right: 0, bottom: 0, left: 0 }} units={[pxUnit(3), emUnit(2)]} />
 
@@ -140,42 +146,42 @@ const Settings = ({ attributes, setAttributes }) => {
 
                     <PanelBody className='bPlPanelBody' title={__('Name', 'business-review')} initialOpen={false}>
                         <ColorControl label={__('Color', 'business-review')} value={nameColor}
-                            onChange={val => setAttributes({ nameColor: val })} defaultColor='#000' />
+                            onChange={val => setAttributes({ nameColor: val })} defaultColor={byDefault('nameColor')} />
 
                         <ColorControl label={__('Hover Color', 'business-review')} value={nameHoverColor}
-                            onChange={val => setAttributes({ nameHoverColor: val })} defaultColor='#777' />
+                            onChange={val => setAttributes({ nameHoverColor: val })} defaultColor={byDefault('nameHoverColor')} />
 
                         <ProNotice status='info' isDismissible={false}>{__('Typography controls are available in Business Reviews Pro, a separate plugin.', 'business-review')}</ProNotice>
                     </PanelBody>
 
                     <PanelBody className='bPlPanelBody' title={__('Time', 'business-review')} initialOpen={false}>
                         <ColorControl label={__('Color', 'business-review')} value={timeColor}
-                            onChange={val => setAttributes({ timeColor: val })} defaultColor='#8c8c8c' />
+                            onChange={val => setAttributes({ timeColor: val })} defaultColor={byDefault('timeColor')} />
 
                     </PanelBody>
 
                     <PanelBody className='bPlPanelBody' title={__('Review Text', 'business-review')} initialOpen={false}>
                         <ColorControl label={__('Color', 'business-review')} value={reviewTextColor}
-                            onChange={val => setAttributes({ reviewTextColor: val })} defaultColor='#8c8c8c' />
+                            onChange={val => setAttributes({ reviewTextColor: val })} defaultColor={checkLayout(getLayout(layout)).reviewTextColor} />
                     </PanelBody>
 
                     <PanelBody className='bPlPanelBody' title={__('Rating Icon', 'business-review')} initialOpen={false}>
                         <ColorControl label={__('Google', 'business-review')} value={ratingIconColors.google}
-                            onChange={val => setAttributes({ ratingIconColors: { ...ratingIconColors, google: val } })} />
+                            onChange={val => setAttributes({ ratingIconColors: { ...ratingIconColors, google: val } })} defaultColor={byDefault('ratingIconColors').google} />
                         <ColorControl label={__('Facebook', 'business-review')} value={ratingIconColors.facebook}
-                            onChange={val => setAttributes({ ratingIconColors: { ...ratingIconColors, facebook: val } })} />
+                            onChange={val => setAttributes({ ratingIconColors: { ...ratingIconColors, facebook: val } })} defaultColor={byDefault('ratingIconColors').facebook} />
                         <ColorControl label={__('Yelp', 'business-review')} value={ratingIconColors.yelp}
-                            onChange={val => setAttributes({ ratingIconColors: { ...ratingIconColors, yelp: val } })} />
+                            onChange={val => setAttributes({ ratingIconColors: { ...ratingIconColors, yelp: val } })} defaultColor={byDefault('ratingIconColors').yelp} />
                     </PanelBody>
 
                     {(layout === 'grid1' || layout === 'grid2') && <>
                         <PanelBody className='bPlPanelBody' title={__('Posted On', 'business-review')} initialOpen={false}>
                             <ColorControl label={__('Text Color', 'business-review')} value={postedTextColor}
-                                onChange={val => setAttributes({ postedTextColor: val })} defaultColor='#ffffff80' />
+                                onChange={val => setAttributes({ postedTextColor: val })} defaultColor={byDefault('postedTextColor')} />
 
 
                             <ColorControl label={__('Author Color', 'business-review')} value={postedAuthorColor}
-                                onChange={val => setAttributes({ postedAuthorColor: val })} />
+                                onChange={val => setAttributes({ postedAuthorColor: val })} defaultColor={byDefault('postedAuthorColor')} />
 
                             </PanelBody>
                     </>}

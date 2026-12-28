@@ -1,5 +1,3 @@
-const path = require('path');
-const { NormalModuleReplacementPlugin } = require('webpack');
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const DependencyExtractionWebpackPlugin = require('@wordpress/dependency-extraction-webpack-plugin');
 const ESLintPlugin = require('eslint-webpack-plugin');
@@ -106,13 +104,6 @@ class AssetPhpAbspathGuard {
 	}
 }
 
-// The dashboard's two upgrade links use a plain arrow, not the library's padlock and crown.
-const neutralUpgradeIcons = new NormalModuleReplacementPlugin(/^(?:\.\.\/)+utils\/icons$/, resource => {
-	if (/[\\/]bpl-tools[\\/]Admin[\\/](?:Header|Welcome[\\/]Overview)[\\/]index\.js$/.test(resource.contextInfo.issuer)) {
-		resource.request = path.resolve(__dirname, 'src/admin/utils/upgradeIcons.js');
-	}
-});
-
 module.exports = {
 	...defaultConfig,
 	entry: {
@@ -125,7 +116,6 @@ module.exports = {
 		new ESLintPlugin(),
 		new StripGoogleFontsImport(),
 		new DropUnusedCss(),
-		neutralUpgradeIcons,
 		new AssetPhpAbspathGuard()
 	],
 	optimization: {}

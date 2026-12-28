@@ -125,6 +125,8 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 * Fix: Color, size, border, shadow and background values are checked before they are printed.
 * Fix: Only the platforms a block shows are contacted.
 * Fix: The time of Google reviews in languages other than English.
+* Fix: The reset buttons of the color options give the default color, and every color has one.
+* Fix: Choosing a position another platform already has swaps the two, so no platform is shown twice.
 * Fix: No notice on the widgets screen. The Business Review sidebar loads only for administrators, in the post editor and the site editor.
 * Update: Options left in the database by earlier versions are removed.
 * Update: The block's CSS classes now start with `grbb` (for example `.reviewCard` is `.grbbReviewCard`). Custom CSS written for the old names needs the new ones.
@@ -222,13 +224,13 @@ You can find the source code, report bugs, and contribute to the development of 
 
 The JavaScript and CSS in `build/` are compiled from the `src/` folder. It is also on GitHub: [the source of this version](https://github.com/bPlugins/business-review-free/tree/v1.2.0/src). To build them yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [business-review-free](https://github.com/bPlugins/business-review-free) at tag `v1.2.0` into a folder named `business-review`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.0) at tag `v3.2.0` into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [business-review-free](https://github.com/bPlugins/business-review-free) at tag `v1.2.0` into a folder named `business-review`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm install --omit=dev`.
 3. In the `business-review` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release contains every file the build writes.
 
-* **Shared components that `src` imports:** [bpl-tools v3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0)
+* **Shared components that `src` imports:** [bpl-tools v3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)
 
 == External Services ==
 
@@ -285,4 +287,4 @@ This plugin bundles the following libraries, compiled into `build/`.
 
 * **timeago.js 4.3.1** (MIT): shows how long ago a review was written. https://github.com/hustcc/timeago.js
 * **React Router 7.18.7** (MIT): moves between the Help & Demos pages. https://github.com/remix-run/react-router
-* **bpl-tools v3.2.0** (GPL-2.0-or-later): dashboard components and shared editor controls. In Business Reviews it contacts no server. https://github.com/bPlugins/bpl-tools
+* **bpl-tools v3.2.1** (GPL-2.0-or-later): dashboard components and shared editor controls. In Business Reviews it contacts no server. https://github.com/bPlugins/bpl-tools
