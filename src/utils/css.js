@@ -61,6 +61,19 @@ export const getShadow = shadow => {
 	return `${offsets.join(' ')} ${getColor(shadow?.color) || '#7090b0'}${true === shadow?.isInset ? ' inset' : ''}`;
 };
 
+// A web address in the form a browser would request, or ''. Quotes, brackets and spaces are encoded by getBackgroundCSS().
+const getImageUrl = url => {
+	if ('string' !== typeof url || !/^(?:https?:)?\/{1,2}[^\s\\/]/i.test(url.trim()) || /[\\\r\n]/.test(url)) {
+		return '';
+	}
+	try {
+		const { protocol, href } = new URL(url.trim(), window.location.origin);
+		return /^https?:$/.test(protocol) ? href : '';
+	} catch (e) {
+		return '';
+	}
+};
+
 // A Background control's value, ready for getBackgroundCSS(). Only its image field may hold an address.
 export const getBackground = (background, fallback = {}) => {
 	const { type, color, gradient, image, position, attachment, repeat, size, overlayColor } = background || {};
@@ -70,7 +83,7 @@ export const getBackground = (background, fallback = {}) => {
 		color: getColor(color, fallback?.color),
 		// Without a gradient, getBackgroundCSS() uses the control's own default.
 		gradient: undefined === gradient ? undefined : getGradient(gradient, fallback?.gradient),
-		image: { url: 'string' === typeof image?.url ? image.url : '' },
+		image: { url: getImageUrl(image?.url) },
 		attachment: getWords(attachment),
 		size: getWords(size),
 		overlayColor: getColor(overlayColor)

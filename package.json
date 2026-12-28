@@ -1,6 +1,6 @@
 {
 	"name": "business-review",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"description": "Business Reviews: display Google, Facebook and Yelp reviews with a block or a shortcode.",
 	"license": "GPL-2.0-or-later",
 	"main": "build/index.js",
@@ -21,7 +21,7 @@
 		"zip": "npm run clean:cache && npm run build && npm run i18n && npm run find-ds && rm -f business-review.zip && cd .. && zip -r business-review/business-review.zip business-review/index.php business-review/uninstall.php business-review/includes business-review/assets business-review/build business-review/languages business-review/readme.txt -x '*/.DS_Store' '*.map' '*-js.pot'"
 	},
 	"dependencies": {
-		"react-router-dom": "^7.18.7",
+		"react-router-dom": "^7.18.8",
 		"timeago.js": "^4.3.1"
 	},
 	"devDependencies": {

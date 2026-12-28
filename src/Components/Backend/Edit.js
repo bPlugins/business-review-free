@@ -18,8 +18,6 @@ const Edit = props => {
 	const shortcode = `[business-review id=${currentPostId}]`;
 	const { reviews, reFetchData, loading } = useFetch(attributes.isReviewType);
 
-	useEffect(() => { clientId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]); // Set & Update clientId to cId
-
 	useEffect(() => tabController(), [isSelected]);
 
 	const id = `business-review-${clientId}`

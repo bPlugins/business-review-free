@@ -15,9 +15,14 @@ document.addEventListener('DOMContentLoaded', () => {
 			return;
 		}
 
+		// Not printed by this plugin (a copy typed into a post, for example): leave it, and go on with the others.
+		if (!attributes || 'object' !== typeof attributes || Array.isArray(attributes)) {
+			return;
+		}
+
 		createRoot(reviews).render(<>
 			<Style attributes={attributes} id={reviews?.id} />
-			<ReviewsFrontEnd elId={reviews?.id} attributes={attributes} isBackend={false} clientId={attributes.cId} />
+			<ReviewsFrontEnd elId={reviews?.id} attributes={attributes} />
 		</>);
 		reviews?.removeAttribute('data-attributes');
 	});

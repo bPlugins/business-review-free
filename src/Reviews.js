@@ -42,9 +42,7 @@ const Reviews = (props) => {
 		return <div className='grbb-authorization'>
 			<div className='grbb-authorization__icon'>
 				<svg width='28' height='28' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
-					<rect x='4' y='11' width='16' height='10' rx='2' stroke='currentColor' strokeWidth='1.8' />
-					<path d='M8 11V7a4 4 0 0 1 8 0v4' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' />
-					<circle cx='12' cy='16' r='1.6' fill='currentColor' />
+					<path d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round' />
 				</svg>
 			</div>
 			<h3 className='grbb-authorization__title'>{__('Authorization Or Access Token Required', 'business-review')}</h3>

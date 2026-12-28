@@ -72,6 +72,7 @@ const Component = (props) => {
         <Fragment>
             <PluginSidebarMoreMenuItem target="business-review">{__("Business Review", "business-review")}</PluginSidebarMoreMenuItem>
             <PluginSidebar name="business-review" title={__("Business Review", "business-review")}>
+                <div className='grbbInspector'>
                 <PanelBody className='bPlPanelBody grbbPanelBody' title={__('Facebook', 'business-review')} initialOpen={true}>
 
                     {fbPageAccessToken || fbAccessToken ? <div className='grbbAuthorization'><Button className='grbbFbLogout' disabled={loading} onClick={handleRemoveAuthorization}>{__('Remove Authorization', 'business-review')}</Button></div> : <>
@@ -136,6 +137,7 @@ const Component = (props) => {
                 </PanelBody>
 
                 <div className='grbbAuthorization'><Button className='grbbAuthBtn bPlMT10' disabled={loading} onClick={handleSaveData}>{__('Save Information', 'business-review')}</Button></div>
+                </div>
             </PluginSidebar>
         </Fragment >
     );

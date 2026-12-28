@@ -27,12 +27,21 @@ class Plugin {
 		add_action( 'enqueue_block_assets', [ $this, 'enqueueBlockAssets' ] );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueSidebar' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'adminEnqueueScripts' ] );
+		add_filter( 'render_block_data', [ $this, 'checkAlign' ] );
 		add_filter( 'plugin_action_links', [ $this, 'pluginActionLinks' ], 10, 2 );
 		add_filter( 'plugin_row_meta', [ $this, 'pluginRowMeta' ], 10, 2 );
 	}
 
 	public function onInit() {
 		register_block_type( BUSINESS_REVIEW_DIR_PATH . 'build' );
+	}
+
+	// WordPress prints the saved alignment as a class. Older versions (6.5) do not check it against block.json's list.
+	public function checkAlign( $block ) {
+		if ( 'grbb/business-review' === ( $block['blockName'] ?? '' ) && ! in_array( $block['attrs']['align'] ?? null, [ 'wide', 'full' ], true ) ) {
+			unset( $block['attrs']['align'] );
+		}
+		return $block;
 	}
 
 	// The API keys and the Facebook connection. Kept under its old name: Business Reviews Pro reads it too.

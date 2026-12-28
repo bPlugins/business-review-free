@@ -5,7 +5,7 @@
 	"title": "Business Review",
 	"description": "Display your Google, Facebook and Yelp business reviews in your posts and pages.",
 	"category": "widgets",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"keywords": [
 		"business",
 		"review",
@@ -14,7 +14,8 @@
 	"textdomain": "business-review",
 	"attributes": {
 		"align": {
-			"type": "string"
+			"type": "string",
+			"enum": [ "", "wide", "full" ]
 		},
 		"cId": {
 			"type": "string",

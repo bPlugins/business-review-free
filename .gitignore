@@ -6,3 +6,4 @@ node_modules
 /languages
 *.zip
 .DS_Store
+/todo.txt

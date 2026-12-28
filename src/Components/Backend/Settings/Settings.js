@@ -10,6 +10,7 @@ import { BDevice, ShadowControl } from '../../../../../bpl-tools/Components/Depr
 import { tabController } from '../../../../../bpl-tools/utils/functions';
 
 import { checkLayout, getLayout } from '../../../utils/functions';
+import { getColor } from '../../../utils/css';
 import options from '../../../utils/options';
 import metadata from '../../../block.json';
 
@@ -17,6 +18,9 @@ const { generalStyleTabs, pxUnit, perUnit, emUnit } = options;
 
 // What a reset button goes back to.
 const byDefault = key => metadata.attributes[key].default;
+
+// The border control paints the saved color as it is: it gets a checked one.
+const toBorder = border => ({ ...border, color: getColor(border?.color) || undefined });
 
 const Settings = ({ attributes, setAttributes }) => {
     const [device, setDevice] = useState('desktop');
@@ -31,7 +35,8 @@ const Settings = ({ attributes, setAttributes }) => {
 
     return <>
         <InspectorControls>
-            <TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={() => tabController()}>{tab => <>
+            {/* The shared library's styles are limited to this element (see webpack.config.js). */}
+            <div className='grbbInspector'><TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={() => tabController()}>{tab => <>
                 {'general' === tab.name && <>
 
                     <HelpPanel slug="business-review" docsLink="https://bplugins.com/docs/business-reviews" />
@@ -115,7 +120,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
                         <BoxControl label={__('Padding', 'business-review')} values={cardPadding} onChange={val => setAttributes({ cardPadding: val })} resetValues={{ top: 0, right: 0, bottom: 0, left: 0 }} units={[pxUnit(3), emUnit(2)]} />
 
-                        <BorderControl className='bPlMT10' label={__('Border', 'business-review')} value={cardBorder} onChange={(val) => setAttributes({ cardBorder: val })} />
+                        <BorderControl className='bPlMT10' label={__('Border', 'business-review')} value={toBorder(cardBorder)} onChange={(val) => setAttributes({ cardBorder: val })} />
 
                         <UnitControl className='bPlMT20' label={__('Radius:', 'business-review')} labelPosition='left' value={cardRadius} onChange={val => setAttributes({ cardRadius: val })} units={[pxUnit(10), emUnit(2)]} isResetValueOnUnitChange={true} />
 
@@ -137,7 +142,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
                         <BoxControl label={__('Padding', 'business-review')} values={imgPadding} onChange={val => setAttributes({ imgPadding: val })} resetValues={{ top: 0, right: 0, bottom: 0, left: 0 }} units={[pxUnit(3), emUnit(2)]} />
 
-                        <BorderControl className='bPlMT10' label={__('Border', 'business-review')} value={imgBorder} onChange={(val) => setAttributes({ imgBorder: val })} />
+                        <BorderControl className='bPlMT10' label={__('Border', 'business-review')} value={toBorder(imgBorder)} onChange={(val) => setAttributes({ imgBorder: val })} />
 
                         <UnitControl className='bPlMT10' label={__('Radius:', 'business-review')} labelPosition='left' value={imgRadius} onChange={val => setAttributes({ imgRadius: val })} units={[pxUnit(10), perUnit(100)]} isResetValueOnUnitChange={true} />
 
@@ -187,7 +192,7 @@ const Settings = ({ attributes, setAttributes }) => {
                     </>}
 
                 </>}
-            </>}</TabPanel>
+            </>}</TabPanel></div>
         </InspectorControls>
     </>;
 };

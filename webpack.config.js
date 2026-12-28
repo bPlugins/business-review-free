@@ -43,37 +43,89 @@ class StripGoogleFontsImport {
 	}
 }
 
+// Classes of the shared styles (bpl-tools, read-only here) that no markup in this plugin has: sale notices, the video
+// pop-up, date pickers, media areas, layout helpers, loading states and controls this plugin does not use.
+const UNUSED_CLASSES = {
+	'index.css': [
+		'onSale', 'bPlNowEditing', 'rateUs', 'bPlBlockIcon', 'CalendarDay\\w*', 'DayPickerNavigation\\w*', 'components-datetime\\w*',
+		'bPlGap\\d+', 'bPlM[LR]\\d+', 'bPlMT(?:3|30|35)', 'bPlMB(?:3|15|20|30|35)', 'flex[1-6]',
+		'bPlAutoTab', 'mini', 'small', 'bPlInspectorInfo', 'bPlToolbar', 'bPlUrlInput', 'bPlColorPopover', 'bPlCustomPopover\\w+',
+		'bPlMediaArea', 'bPlMediaPlaceholder', 'bplMediaAreaErrorMessage', 'media(?:Button|Delete|Image|AreaContainer|PlusBtn\\w+)',
+		'addItem', 'duplicateItem', 'removeItem', 'itemAction', 'bplItemTitle', 'helpItem', 'helpTooltip'
+	],
+	'admin-dashboard.css': [
+		'pricingSave', 'fcSave', 'bPlVideoModal\\w*', 'bPlDashboard(?:Buttons|Container|DemosGallery|FeatureCompareLoading|PricingLoading)',
+		'(?:fc|pricing)Cycle(?:Wrap)?', 'fcSpinner', 'pricing(?:Empty|FeatureCheck|LicenseBtn|LicenseSwitcher|LoadingSpinner|MultiPlanFeatures|Suffix)',
+		'size-(?:small|medium)', 'variant-(?:danger|secondary)'
+	]
+};
+
 /**
- * Drops the rules of the shared styles (bpl-tools, read-only here) that no markup in this plugin uses:
- * sale notices, the video pop-up, the old date picker, and the block icon colour (this plugin's icon has
- * no `bPlBlockIcon` class, so the rule only reached other plugins' icons).
+ * Drops the rules above, then any @keyframes that no remaining rule plays.
  */
 class DropUnusedCss {
 	apply(compiler) {
 		const { Compilation, sources } = compiler.webpack;
 		const postcss = require('postcss');
-		const unused = /\.(?:onSale|bPlNowEditing|rateUs|pricingSave|fcSave|bPlVideoModal\w*|bPlBlockIcon|CalendarDay\w*|DayPickerNavigation\w*)(?![\w-])/;
-		const unusedKeyframes = /^bPlVideo(?:FadeIn|Pop)$/;
 
 		compiler.hooks.thisCompilation.tap('DropUnusedCss', compilation => {
 			compilation.hooks.processAssets.tap({ name: 'DropUnusedCss', stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 3 }, assets => {
-				['index.css', 'admin-dashboard.css'].filter(name => assets[name]).forEach(name => {
+				Object.keys(UNUSED_CLASSES).filter(name => assets[name]).forEach(name => {
+					const unused = new RegExp(`\\.(?:${UNUSED_CLASSES[name].join('|')})(?![\\w-])`);
 					const root = postcss.parse(assets[name].source().toString());
 					root.walkRules(rule => {
-						const used = rule.selectors.filter(selector => !unused.test(selector));
+						// A class inside :not() is one the element does not have.
+						const used = rule.selectors.filter(selector => !unused.test(selector.replace(/:not\([^)]*\)/g, '')));
 						if (!used.length) {
 							rule.remove();
 						} else if (used.length < rule.selectors.length) {
 							rule.selectors = used;
 						}
 					});
+
+					const animations = [];
+					root.walkDecls(/^(?:-webkit-)?animation(?:-name)?$/, decl => {
+						animations.push(...decl.value.split(/[\s,]+/));
+					});
 					root.walkAtRules(atRule => {
-						if ((/keyframes$/.test(atRule.name) && unusedKeyframes.test(atRule.params)) || (atRule.nodes && !atRule.nodes.length)) {
+						if ((/keyframes$/.test(atRule.name) && !animations.includes(atRule.params)) || (atRule.nodes && !atRule.nodes.length)) {
 							atRule.remove();
 						}
 					});
 					compilation.updateAsset(name, new sources.RawSource(root.toString()));
 				});
+			});
+		});
+	}
+}
+
+/**
+ * Limits the shared editor styles to this plugin's own settings: its panels are inside `.grbbInspector`, and its
+ * dropdowns, which WordPress prints elsewhere on the page, count only while that element is there.
+ * `:where()` keeps each selector's weight. Other bPlugins blocks bring their own copy of these styles.
+ */
+class ScopeSharedEditorCss {
+	apply(compiler) {
+		const { Compilation, sources } = compiler.webpack;
+		const postcss = require('postcss');
+		const popover = '.bPlDropdownPopover';
+		const page = ':where(body:has(.grbbInspector))';
+		const inside = `:where(.grbbInspector,body:has(.grbbInspector) ${popover})`;
+
+		compiler.hooks.thisCompilation.tap('ScopeSharedEditorCss', compilation => {
+			compilation.hooks.processAssets.tap({ name: 'ScopeSharedEditorCss', stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 4 }, assets => {
+				if (!assets['index.css']) {
+					return;
+				}
+				const root = postcss.parse(assets['index.css'].source().toString());
+				root.walkRules(rule => {
+					if (/keyframes$/.test(rule.parent.name || '')) {
+						return;
+					}
+					rule.selectors = rule.selectors.map(selector => /grbb/.test(selector) ? selector :
+						`${selector.startsWith(popover) ? page : inside} ${selector}`);
+				});
+				compilation.updateAsset('index.css', new sources.RawSource(root.toString()));
 			});
 		});
 	}
@@ -116,6 +168,7 @@ module.exports = {
 		new ESLintPlugin(),
 		new StripGoogleFontsImport(),
 		new DropUnusedCss(),
+		new ScopeSharedEditorCss(),
 		new AssetPhpAbspathGuard()
 	],
 	optimization: {}

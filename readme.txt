@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, reviews, business, Facebook, Google
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -111,6 +111,20 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 
 == Changelog ==
 
+= 1.2.1 - 28 December, 2026 =
+* Fix: Reviews are cleaned when they arrive: only the fields the block shows are kept, and only http and https links.
+* Fix: Color, size, border, shadow and background values are checked before they are printed.
+* Fix: Only the platforms a block shows are contacted.
+* Fix: The time of Google reviews in languages other than English.
+* Fix: The reset buttons of the color options give the default color, and every color has one.
+* Fix: Choosing a position another platform already has swaps the two, so no platform is shown twice.
+* Fix: Every text of the block, its settings and the Help & Demos pages can be translated.
+* Fix: The shared editor styles apply only to this block's settings.
+* Fix: A copy of the block's markup typed into a post no longer stops the blocks after it.
+* Fix: No notice on the widgets screen. The Business Review sidebar loads only for administrators, in the post editor and the site editor.
+* Update: Options left in the database by earlier versions are removed.
+* Update: The block's CSS classes now start with `grbb` (for example `.reviewCard` is `.grbbReviewCard`). Custom CSS written for the old names needs the new ones.
+
 = 1.2.0 - 12 December, 2026 =
 * Update: Facebook reviews are no longer limited to six.
 * Update: The whole review text is shown.
@@ -121,15 +135,6 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 * Fix: The Help & Demos pages send no request; their prices and pictures ship with the plugin.
 * Fix: The block's styles no longer change the rest of the page.
 * Fix: Facebook Graph API updated to v21.0.
-* Fix: Reviews are cleaned when they arrive: only the fields the block shows are kept, and only http and https links.
-* Fix: Color, size, border, shadow and background values are checked before they are printed.
-* Fix: Only the platforms a block shows are contacted.
-* Fix: The time of Google reviews in languages other than English.
-* Fix: The reset buttons of the color options give the default color, and every color has one.
-* Fix: Choosing a position another platform already has swaps the two, so no platform is shown twice.
-* Fix: No notice on the widgets screen. The Business Review sidebar loads only for administrators, in the post editor and the site editor.
-* Update: Options left in the database by earlier versions are removed.
-* Update: The block's CSS classes now start with `grbb` (for example `.reviewCard` is `.grbbReviewCard`). Custom CSS written for the old names needs the new ones.
 
 = 1.0.23 - 2 December, 2026 =
 * Update: Sale notice changes.
@@ -214,6 +219,9 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 
 == Upgrade Notice ==
 
+= 1.2.1 =
+Security and code-quality fixes. The block's CSS classes now start with `grbb`: custom CSS written for the old names needs the new ones.
+
 = 1.2.0 =
 Facebook reviews are no longer limited to six, and the plugin no longer deletes data on uninstall unless you turn it on.
 
@@ -222,9 +230,9 @@ Facebook reviews are no longer limited to six, and the plugin no longer deletes 
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**Business Reviews on GitHub**](https://github.com/bPlugins/business-review-free)
 
-The JavaScript and CSS in `build/` are compiled from the `src/` folder. It is also on GitHub: [the source of this version](https://github.com/bPlugins/business-review-free/tree/v1.2.0/src). To build them yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from the `src/` folder of the GitHub repository, which is not included in the plugin zip: [the source of this version](https://github.com/bPlugins/business-review-free/tree/v1.2.1/src). To build them yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [business-review-free](https://github.com/bPlugins/business-review-free) at tag `v1.2.0` into a folder named `business-review`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [business-review-free](https://github.com/bPlugins/business-review-free) at tag `v1.2.1` into a folder named `business-review`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm install --omit=dev`.
 3. In the `business-review` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
 
@@ -273,11 +281,16 @@ The reviews include each reviewer's picture and, for Google and Yelp, a link to 
 * **When:** on pages that show a Business Review block or shortcode with the reviewer picture turned on. Turn off **Image** under Elements to show no pictures.
 * **Privacy:** https://policies.google.com/privacy, https://www.facebook.com/privacy/policy/ and https://terms.yelp.com/privacy/en_us/
 
-= bPlugins, YouTube and Freemius links (Help & Demos pages) =
-Used only on the Help & Demos pages under the Business Reviews admin menu, while an administrator has one open. Nothing is loaded on your site's front end.
+= Links to bPlugins, WordPress.org, Facebook, YouTube and Freemius (admin area only) =
+These are plain links: a site is contacted only when you click a link to it. None of them is on your site's front end.
+
+* **Block settings:** the Help panel links to the plugin's documentation, to support and to our other plugins on `https://bplugins.com`, and to the plugin's reviews on `https://wordpress.org`. Anyone who can edit posts sees it.
+* **Business Review sidebar:** the Get Help links open the documentation on `https://bplugins.com`. Only administrators see the sidebar.
+* **Plugins screen:** the plugin's row links to its documentation and to the Pro plugin on `https://bplugins.com`. Only users who can manage plugins see it.
+* **Help & Demos pages** (administrators only): the Welcome page links to the documentation and support on `https://bplugins.com`, to the plugin's page and reviews on `https://wordpress.org`, and to the bPlugins community group on `https://facebook.com`. The other links on these pages are below.
 
 * **Pricing and Compare pages:** the plans, prices and features they show ship with the plugin, so these pages contact no server. No Help & Demos page sends a request on its own; the plugin's logo, banner and pictures ship with the plugin too.
-* **Links:** a site is contacted only when you click a link to it. The Demos page links to demo pages on `https://bblockswp.com`, which open in a new tab. The tutorial video on the Welcome page shows a picture that ships with the plugin; clicking it opens the video on youtube.com in a new tab.
+* **Demos and video:** the Demos page links to demo pages on `https://bblockswp.com`, which open in a new tab. The tutorial video on the Welcome page shows a picture that ships with the plugin; clicking it opens the video on youtube.com in a new tab.
 * **Checkout:** nothing loads until you click a Buy button. Each Buy button is a plain link that opens the Freemius checkout at `https://checkout.freemius.com` in a new browser tab; the link carries only the plan, the number of sites and the billing cycle. What you type there goes to Freemius and to the payment provider you choose.
 * **Terms:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/ — **Privacy:** https://bplugins.com/privacy-policy/ and https://freemius.com/privacy/
 
@@ -286,5 +299,5 @@ Used only on the Help & Demos pages under the Business Reviews admin menu, while
 This plugin bundles the following libraries, compiled into `build/`.
 
 * **timeago.js 4.3.1** (MIT): shows how long ago a review was written. https://github.com/hustcc/timeago.js
-* **React Router 7.18.7** (MIT): moves between the Help & Demos pages. https://github.com/remix-run/react-router
+* **React Router 7.18.8** (MIT): moves between the Help & Demos pages. https://github.com/remix-run/react-router
 * **bpl-tools v3.2.1** (GPL-2.0-or-later): dashboard components and shared editor controls. In Business Reviews it contacts no server. https://github.com/bPlugins/bpl-tools
