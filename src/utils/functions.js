@@ -120,4 +120,7 @@ export const ajaxUrl = (action, params = {}) => {
     return `${url}?${query.toString()}`;
 }
 
-export const getWrapperClass = (layout, columns) => `grbbBusinessReview grbbLayout-${layout} grbbColumns-${columns?.desktop} grbbColumnsTablet-${columns?.tablet} grbbColumnsMobile-${columns?.mobile}`;
+// 1 to 6, as the Columns control allows.
+const getColumns = value => Math.min(6, Math.max(1, parseInt(value, 10) || 1));
+
+export const getWrapperClass = (layout, columns) => `grbbBusinessReview grbbLayout-${layout} grbbColumns-${getColumns(columns?.desktop)} grbbColumnsTablet-${getColumns(columns?.tablet)} grbbColumnsMobile-${getColumns(columns?.mobile)}`;

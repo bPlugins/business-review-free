@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, reviews, business, Facebook, Google
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -110,6 +110,16 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 9. Toast pop-ups (Pro)
 
 == Changelog ==
+
+= 1.2.2 - 29 December, 2026 =
+* Fix: The dates of Facebook and Yelp reviews are shown in the language of the site.
+* Fix: A block with square brackets in its settings is shown.
+* Fix: A copy of the block's markup typed into a post cannot change the look of another block.
+* Fix: Column numbers are limited to 1 to 6, and colors, sizes and gradients with an open bracket or a comment are not printed.
+* Fix: HTML in a translation of the Help & Demos texts is shown as text.
+* Fix: The styles of the settings' pop-ups and of the Help & Demos pages use names of this plugin only.
+* Update: Pages carry only the block settings this plugin uses. Settings saved with Business Reviews Pro stay in the post.
+* Update: Removed the timeago.js library; the browser writes the dates.
 
 = 1.2.1 - 28 December, 2026 =
 * Fix: Reviews are cleaned when they arrive: only the fields the block shows are kept, and only http and https links.
@@ -219,6 +229,9 @@ Ask on the [support forum](https://wordpress.org/support/plugin/business-review/
 
 == Upgrade Notice ==
 
+= 1.2.2 =
+Review dates in the language of your site, and security fixes.
+
 = 1.2.1 =
 Security and code-quality fixes. The block's CSS classes now start with `grbb`: custom CSS written for the old names needs the new ones.
 
@@ -230,15 +243,16 @@ Facebook reviews are no longer limited to six, and the plugin no longer deletes 
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**Business Reviews on GitHub**](https://github.com/bPlugins/business-review-free)
 
-The JavaScript and CSS in `build/` are compiled from the `src/` folder of the GitHub repository, which is not included in the plugin zip: [the source of this version](https://github.com/bPlugins/business-review-free/tree/v1.2.1/src). To build them yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from the `src/` folder of the GitHub repository, which is not included in the plugin zip: [the source of this version](https://github.com/bPlugins/business-review-free/tree/v1.2.2/src). To build them yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [business-review-free](https://github.com/bPlugins/business-review-free) at tag `v1.2.1` into a folder named `business-review`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [business-review-free](https://github.com/bPlugins/business-review-free) at tag `v1.2.2` into a folder named `business-review`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm install --omit=dev`.
 3. In the `business-review` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release contains every file the build writes.
 
 * **Shared components that `src` imports:** [bpl-tools v3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)
+* **Earlier releases:** the code of 1.0.23 is the `business-review/` folder of [this commit](https://github.com/bPlugins/business-review-free/tree/f93e43e/business-review). The code of 1.0.22 is only in the [WordPress.org repository](https://plugins.svn.wordpress.org/business-review/tags/1.0.22/).
 
 == External Services ==
 
@@ -298,6 +312,5 @@ These are plain links: a site is contacted only when you click a link to it. Non
 
 This plugin bundles the following libraries, compiled into `build/`.
 
-* **timeago.js 4.3.1** (MIT): shows how long ago a review was written. https://github.com/hustcc/timeago.js
 * **React Router 7.18.8** (MIT): moves between the Help & Demos pages. https://github.com/remix-run/react-router
 * **bpl-tools v3.2.1** (GPL-2.0-or-later): dashboard components and shared editor controls. In Business Reviews it contacts no server. https://github.com/bPlugins/bpl-tools

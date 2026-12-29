@@ -6,6 +6,9 @@ const slug = 'business-review';
 // Set by admin-menu.php: the plugin's own assets/images/ folder.
 const imagesUrl = ('undefined' !== typeof window && window.businessReviewImagesUrl) || '';
 
+// The Welcome page prints these texts as HTML. A translation may hold <strong> and <code>; any other tag shows as text.
+const toHtml = text => text.replace(/<(?!\/?(?:strong|code)>)/g, '&lt;');
+
 export const dashboardInfo = (info) => {
     const { version, adminUrl, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
 
@@ -86,18 +89,18 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 1,
                         title: __('Add the business reviews block', 'business-review'),
-                        body: __('Open the block editor on any post or page. Click the <strong>+</strong> icon in the top-left corner or type <strong>/business-review</strong> to find and insert the business review block.', 'business-review'),
+                        body: toHtml(__('Open the block editor on any post or page. Click the <strong>+</strong> icon in the top-left corner or type <strong>/business-review</strong> to find and insert the business review block.', 'business-review')),
                         link: { url: `${adminUrl}post-new.php`, label: __('Open Editor', 'business-review') }
                     },
                     {
                         num: 2,
                         title: __('Connect your review sources', 'business-review'),
-                        body: __('Open the <strong>Business Review</strong> sidebar in the editor and add your Google, Facebook or Yelp details.', 'business-review')
+                        body: toHtml(__('Open the <strong>Business Review</strong> sidebar in the editor and add your Google, Facebook or Yelp details.', 'business-review'))
                     },
                     {
                         num: 3,
                         title: __('Publish', 'business-review'),
-                        body: __('Choose the layout and design in the block settings, then click Publish.', 'business-review')
+                        body: toHtml(__('Choose the layout and design in the block settings, then click Publish.', 'business-review'))
                     }
                 ]
             },
@@ -109,18 +112,18 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 1,
                         title: __('Add a review', 'business-review'),
-                        body: __('Go to <strong>Business Reviews &rsaquo; Add New</strong> in your WordPress admin.', 'business-review'),
+                        body: toHtml(__('Go to <strong>Business Reviews &rsaquo; Add New</strong> in your WordPress admin.', 'business-review')),
                         link: { url: `${adminUrl}post-new.php?post_type=grbb`, label: __('Add New', 'business-review') }
                     },
                     {
                         num: 2,
                         title: __('Configure and Publish', 'business-review'),
-                        body: __('Choose the review sources, layout and design, then publish.', 'business-review')
+                        body: toHtml(__('Choose the review sources, layout and design, then publish.', 'business-review'))
                     },
                     {
                         num: 3,
                         title: __('Paste Anywhere', 'business-review'),
-                        body: __('Copy the shortcode from <strong>Business Reviews &rsaquo; All Reviews</strong> (e.g. <code>[business-review id=2465]</code>) and paste it into any post, page, widget area, or the <strong>Shortcode</strong> block.', 'business-review')
+                        body: toHtml(__('Copy the shortcode from <strong>Business Reviews &rsaquo; All Reviews</strong> (e.g. <code>[business-review id=2465]</code>) and paste it into any post, page, widget area, or the <strong>Shortcode</strong> block.', 'business-review'))
                     }
                 ]
             },
@@ -132,18 +135,18 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 1,
                         title: __('Create a review', 'business-review'),
-                        body: __('Go to <strong>Business Reviews &rsaquo; Add New</strong>, configure it and publish. Copy its shortcode from the All Reviews list.', 'business-review'),
+                        body: toHtml(__('Go to <strong>Business Reviews &rsaquo; Add New</strong>, configure it and publish. Copy its shortcode from the All Reviews list.', 'business-review')),
                         link: { url: `${adminUrl}edit.php?post_type=grbb`, label: __('All Reviews', 'business-review') }
                     },
                     {
                         num: 2,
                         title: __('Add a Shortcode Widget', 'business-review'),
-                        body: __('Open the Elementor editor on any page. Search for the <strong>Shortcode</strong> widget and drag it to your desired location on the canvas.', 'business-review')
+                        body: toHtml(__('Open the Elementor editor on any page. Search for the <strong>Shortcode</strong> widget and drag it to your desired location on the canvas.', 'business-review'))
                     },
                     {
                         num: 3,
                         title: __('Enter & Preview', 'business-review'),
-                        body: __('Paste the shortcode (e.g. <code>[business-review id=2465]</code>) into the widget\'s Shortcode field and click <strong>Preview</strong>.', 'business-review')
+                        body: toHtml(__('Paste the shortcode (e.g. <code>[business-review id=2465]</code>) into the widget\'s Shortcode field and click <strong>Preview</strong>.', 'business-review'))
                     }
                 ]
             },
@@ -155,18 +158,18 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 1,
                         title: __('Create a review', 'business-review'),
-                        body: __('Go to <strong>Business Reviews &rsaquo; Add New</strong>, configure it and publish. Note the post ID shown in its shortcode.', 'business-review'),
+                        body: toHtml(__('Go to <strong>Business Reviews &rsaquo; Add New</strong>, configure it and publish. Note the post ID shown in its shortcode.', 'business-review')),
                         link: { url: `${adminUrl}edit.php?post_type=grbb`, label: __('All Reviews', 'business-review') }
                     },
                     {
                         num: 2,
                         title: __('Open Your Template', 'business-review'),
-                        body: __('Open the theme template file where you want to show the reviews — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.', 'business-review')
+                        body: toHtml(__('Open the theme template file where you want to show the reviews — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.', 'business-review'))
                     },
                     {
                         num: 3,
                         title: __('Render via do_shortcode', 'business-review'),
-                        body: __('Add <code>&lt;?php echo do_shortcode(\'[business-review id=2465]\'); ?&gt;</code> to your template, with your own post ID.', 'business-review')
+                        body: toHtml(__('Add <code>&lt;?php echo do_shortcode(\'[business-review id=2465]\'); ?&gt;</code> to your template, with your own post ID.', 'business-review'))
                     }
                 ]
             }
@@ -177,6 +180,15 @@ export const welcomeInfo = (adminUrl) => ({
     changelogsReadMoreLabel: __('View More Changelogs', 'business-review'),
     changelogs: [
         {
+            version: '1.2.2 – 29 December, 2026',
+            type: 'fix',
+            list: [
+                __('The dates of Facebook and Yelp reviews are shown in the language of the site.', 'business-review'),
+                __('A block with square brackets in its settings is shown.', 'business-review'),
+                __('Security and code-quality improvements.', 'business-review')
+            ].map(toHtml)
+        },
+        {
             version: '1.2.1 – 28 December, 2026',
             type: 'update',
             list: [
@@ -185,7 +197,7 @@ export const welcomeInfo = (adminUrl) => ({
                 __('Choosing a position another platform already has swaps the two.', 'business-review'),
                 __('Every text of the plugin can be translated.', 'business-review'),
                 __('Security and code-quality improvements.', 'business-review')
-            ]
+            ].map(toHtml)
         },
         {
             version: '1.2.0 – 12 December, 2026',
@@ -196,7 +208,7 @@ export const welcomeInfo = (adminUrl) => ({
                 __('Removed the usage-data opt-in and the sale banners.', 'business-review'),
                 __('Nothing is deleted on uninstall unless you turn it on under Settings.', 'business-review'),
                 __('Security and code-quality improvements.', 'business-review')
-            ]
+            ].map(toHtml)
         },
         {
             version: '1.0.19 – 1 August, 2026',
@@ -204,7 +216,7 @@ export const welcomeInfo = (adminUrl) => ({
             list: [
                 __('Review Language option for Google reviews.', 'business-review'),
                 __('Translate reviews option for Google reviews.', 'business-review')
-            ]
+            ].map(toHtml)
         },
         {
             version: '1.0.18 – 8 July, 2026',
@@ -214,14 +226,14 @@ export const welcomeInfo = (adminUrl) => ({
                 __('Fixed Yelp reviews not loading.', 'business-review'),
                 __('Redesigned the shortcode and authorization areas.', 'business-review'),
                 __('New dashboard.', 'business-review')
-            ]
+            ].map(toHtml)
         },
         {
             version: '1.0.17 – 12 April, 2026',
             type: 'new',
             list: [
                 __('Shortcode feature added.', 'business-review')
-            ]
+            ].map(toHtml)
         }
     ]
 })

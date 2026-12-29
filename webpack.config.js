@@ -2,6 +2,9 @@ const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const DependencyExtractionWebpackPlugin = require('@wordpress/dependency-extraction-webpack-plugin');
 const ESLintPlugin = require('eslint-webpack-plugin');
 
+// The minifier wp-scripts uses.
+const TerserPlugin = defaultConfig.optimization.minimizer[0].constructor;
+
 // WordPress 6.6+ ships the JSX runtime as `react-jsx-runtime`; this wp-scripts version would bundle a copy.
 const isJsxRuntime = request => 'react/jsx-runtime' === request || 'react/jsx-dev-runtime' === request;
 
@@ -51,12 +54,13 @@ const UNUSED_CLASSES = {
 		'bPlGap\\d+', 'bPlM[LR]\\d+', 'bPlMT(?:3|30|35)', 'bPlMB(?:3|15|20|30|35)', 'flex[1-6]',
 		'bPlAutoTab', 'mini', 'small', 'bPlInspectorInfo', 'bPlToolbar', 'bPlUrlInput', 'bPlColorPopover', 'bPlCustomPopover\\w+',
 		'bPlMediaArea', 'bPlMediaPlaceholder', 'bplMediaAreaErrorMessage', 'media(?:Button|Delete|Image|AreaContainer|PlusBtn\\w+)',
-		'addItem', 'duplicateItem', 'removeItem', 'itemAction', 'bplItemTitle', 'helpItem', 'helpTooltip'
+		'addItem', 'duplicateItem', 'removeItem', 'itemAction', 'bplItemTitle', 'helpItem', 'helpTooltip',
+		'components-(?:checkbox|radio)-control[\\w-]*', 'css-\\w+-\\w+'
 	],
 	'admin-dashboard.css': [
 		'pricingSave', 'fcSave', 'bPlVideoModal\\w*', 'bPlDashboard(?:Buttons|Container|DemosGallery|FeatureCompareLoading|PricingLoading)',
 		'(?:fc|pricing)Cycle(?:Wrap)?', 'fcSpinner', 'pricing(?:Empty|FeatureCheck|LicenseBtn|LicenseSwitcher|LoadingSpinner|MultiPlanFeatures|Suffix)',
-		'size-(?:small|medium)', 'variant-(?:danger|secondary)'
+		'size-(?:small|medium)', 'variant-(?:danger|secondary)', 'variant-primary\\.(?:outline|white)', 'toolbar \\.actions'
 	]
 };
 
@@ -100,32 +104,57 @@ class DropUnusedCss {
 }
 
 /**
- * Limits the shared editor styles to this plugin's own settings: its panels are inside `.grbbInspector`, and its
- * dropdowns, which WordPress prints elsewhere on the page, count only while that element is there.
+ * Limits the shared editor styles to this plugin's own settings: its panels, inside `.grbbInspector`, and its dropdowns,
+ * which WordPress prints elsewhere on the page (babel.config.js gives them the class `grbbDropdownPopover`).
  * `:where()` keeps each selector's weight. Other bPlugins blocks bring their own copy of these styles.
  */
 class ScopeSharedEditorCss {
 	apply(compiler) {
 		const { Compilation, sources } = compiler.webpack;
 		const postcss = require('postcss');
-		const popover = '.bPlDropdownPopover';
-		const page = ':where(body:has(.grbbInspector))';
-		const inside = `:where(.grbbInspector,body:has(.grbbInspector) ${popover})`;
 
 		compiler.hooks.thisCompilation.tap('ScopeSharedEditorCss', compilation => {
 			compilation.hooks.processAssets.tap({ name: 'ScopeSharedEditorCss', stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 4 }, assets => {
 				if (!assets['index.css']) {
 					return;
 				}
-				const root = postcss.parse(assets['index.css'].source().toString());
+				const root = postcss.parse(assets['index.css'].source().toString().replace(/\.bPlDropdownPopover(?![\w-])/g, '.grbbDropdownPopover'));
 				root.walkRules(rule => {
 					if (/keyframes$/.test(rule.parent.name || '')) {
 						return;
 					}
-					rule.selectors = rule.selectors.map(selector => /grbb/.test(selector) ? selector :
-						`${selector.startsWith(popover) ? page : inside} ${selector}`);
+					rule.selectors = rule.selectors.map(selector => /grbb/.test(selector) ? selector : `:where(.grbbInspector,.grbbDropdownPopover) ${selector}`);
 				});
 				compilation.updateAsset('index.css', new sources.RawSource(root.toString()));
+			});
+		});
+	}
+}
+
+/**
+ * Gives the variables and animations of the shared dashboard styles this plugin's own names.
+ */
+class PrefixDashboardCss {
+	apply(compiler) {
+		const { Compilation, sources } = compiler.webpack;
+		const postcss = require('postcss');
+
+		compiler.hooks.thisCompilation.tap('PrefixDashboardCss', compilation => {
+			compilation.hooks.processAssets.tap({ name: 'PrefixDashboardCss', stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 5 }, assets => {
+				if (!assets['admin-dashboard.css']) {
+					return;
+				}
+				const css = assets['admin-dashboard.css'].source().toString();
+				const root = postcss.parse(css.replace(/--bpl-dashboard-/g, '--grbb-dashboard-').replace(/--accent(?![\w-])/g, '--grbb-accent'));
+				const names = {};
+				root.walkAtRules(/keyframes$/, atRule => {
+					names[atRule.params] = `grbb${atRule.params.replace(/^b[Pp]l/, '')}`;
+					atRule.params = names[atRule.params];
+				});
+				root.walkDecls(/^(?:-webkit-)?animation(?:-name)?$/, decl => {
+					decl.value = decl.value.replace(/[\w-]+/g, word => names[word] || word);
+				});
+				compilation.updateAsset('admin-dashboard.css', new sources.RawSource(root.toString()));
 			});
 		});
 	}
@@ -169,7 +198,11 @@ module.exports = {
 		new StripGoogleFontsImport(),
 		new DropUnusedCss(),
 		new ScopeSharedEditorCss(),
+		new PrefixDashboardCss(),
 		new AssetPhpAbspathGuard()
 	],
-	optimization: {}
+	optimization: {
+		// Keeps the notes for translators, which `wp i18n make-pot` reads from build/. Licenses go to *.LICENSE.txt.
+		minimizer: [new TerserPlugin({ terserOptions: { compress: { passes: 2 }, format: { comments: /translators:/i } } })]
+	}
 };

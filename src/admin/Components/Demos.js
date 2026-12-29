@@ -79,7 +79,7 @@ const Demos = ({ name, demoInfo }) => {
 					role='tab'
 					aria-selected={activeCategory === cat}
 					className={`chip ${activeCategory === cat ? 'isActive' : ''}`}
-					style={'All' !== cat ? { '--accent': accents[cat] } : undefined}
+					style={'All' !== cat ? { '--grbb-accent': accents[cat] } : undefined}
 					onClick={() => setActiveCategory(cat)}
 				>
 					<span className='chipDot' />
@@ -103,7 +103,7 @@ const Demos = ({ name, demoInfo }) => {
 					href={card.url}
 					target='_blank'
 					rel='noopener noreferrer'
-					style={card.accent ? { '--accent': card.accent } : undefined}
+					style={card.accent ? { '--grbb-accent': card.accent } : undefined}
 				>
 					{card.categoryIcon && <div className='cardIcon'>{card.categoryIcon}</div>}
 					<span className='cardCat'>{card.category}</span>

@@ -10,8 +10,20 @@ const GRADIENT_FUNCTION = /^(?:repeating-)?(?:linear|radial|conic)-gradient$/i;
 const MATH_FUNCTION = /^(?:var|calc)?$/i;
 const BORDER_STYLES = ['none', 'hidden', 'solid', 'dashed', 'dotted', 'double', 'groove', 'ridge', 'inset', 'outset'];
 
+// Whether every bracket is closed and there is no comment: either would swallow the rules after the value.
+const isClosed = value => {
+	let open = 0;
+	for (const character of value) {
+		open += { '(': 1, ')': -1 }[character] || 0;
+		if (open < 0) {
+			return false;
+		}
+	}
+	return 0 === open && !/\/\*|\*\//.test(value);
+};
+
 // Whether every function in the value (rgb, var…) is one of the allowed kinds.
-const usesOnly = (value, ...allowed) => /^[\w\s.,%#()+*/-]+$/.test(value) && (value.match(/[\w-]*(?=\()/g) || []).every(name => allowed.some(kind => kind.test(name)));
+const usesOnly = (value, ...allowed) => /^[\w\s.,%#()+*/-]+$/.test(value) && isClosed(value) && (value.match(/[\w-]*(?=\()/g) || []).every(name => allowed.some(kind => kind.test(name)));
 
 const isColor = value => {
 	const variable = value.match(VARIABLE);
